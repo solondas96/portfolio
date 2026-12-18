@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   ChevronDown,
@@ -16,7 +16,6 @@ import SectionHeader from './SectionHeader';
 
 interface ExperienceProps {
   data: any[];
-  selectedSkill?: string | null;
 }
 
 interface CompanyMetadata {
@@ -46,7 +45,7 @@ const COMPANY_META: Record<string, CompanyMetadata> = {
 };
 
 // Highlights key metrics, quantities, and keywords with high-contrast formatting in both modes
-function formatBulletWithHighlights(text: string, selectedSkill?: string | null) {
+function formatBulletWithHighlights(text: string) {
   const highlightRegex =
     /(\b\d+(\.\d+)?%|\$\d+(\.\d+)?[KM]?|~\d+M documents|~59TB|AM-UDM|Insights Copilot|NL2SQL|ACDC Spark|5\+ global business verticals|98%|42\.8%|51\.2%)/gi;
 
@@ -54,20 +53,6 @@ function formatBulletWithHighlights(text: string, selectedSkill?: string | null)
 
   return parts.map((part, i) => {
     if (!part) return null;
-
-    const isSkillMatch =
-      selectedSkill && part.toLowerCase().includes(selectedSkill.toLowerCase());
-
-    if (isSkillMatch) {
-      return (
-        <span
-          key={i}
-          className="rounded bg-black/[0.04] px-1 py-0.5 font-semibold text-[var(--text-muted)] underline decoration-black/30 dark:decoration-white/30 underline-offset-2"
-        >
-          {part}
-        </span>
-      );
-    }
 
     if (highlightRegex.test(part)) {
       return (
@@ -84,28 +69,9 @@ function formatBulletWithHighlights(text: string, selectedSkill?: string | null)
   });
 }
 
-export default function Experience({ data, selectedSkill }: ExperienceProps) {
+export default function Experience({ data }: ExperienceProps) {
   // Track open state for each role by index (default: first role open)
   const [expandedIndices, setExpandedIndices] = useState<number[]>([0]);
-
-  // If a skill is selected, auto-expand the roles that match
-  useEffect(() => {
-    if (!selectedSkill) return;
-    const query = selectedSkill.toLowerCase();
-    const matchingIndices = data
-      .map((job, idx) => {
-        const matches =
-          job.role.toLowerCase().includes(query) ||
-          job.company.toLowerCase().includes(query) ||
-          job.bullets.some((b: string) => b.toLowerCase().includes(query));
-        return matches ? idx : -1;
-      })
-      .filter((idx) => idx !== -1);
-
-    if (matchingIndices.length > 0) {
-      setExpandedIndices(matchingIndices);
-    }
-  }, [selectedSkill, data]);
 
   const toggleIndex = (index: number) => {
     setExpandedIndices((prev) =>
@@ -151,12 +117,6 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
               </button>
           }
         >
-          {selectedSkill && (
-              <div className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">
-                <Sparkles className="h-3 w-3" />
-                <span>Filtered: "{selectedSkill}"</span>
-              </div>
-            )}
           <p className="max-w-2xl text-base leading-relaxed text-[#4d4c47] dark:text-[#d4d1c8] sm:text-lg">
               A chronological track of enterprise impact: from Palantir Foundry multi-tenant architectures and
               production LLM copilot deployments to multi-cloud Spark cost optimizations.
@@ -175,12 +135,6 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
               keyStats: [],
             };
             const isCurrent = job.dates.toLowerCase().includes('present');
-
-            const hasSkillMatch =
-              selectedSkill &&
-              (job.role.toLowerCase().includes(selectedSkill.toLowerCase()) ||
-                job.company.toLowerCase().includes(selectedSkill.toLowerCase()) ||
-                job.bullets.some((b: string) => b.toLowerCase().includes(selectedSkill.toLowerCase())));
 
             return (
               <motion.div
@@ -218,7 +172,7 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
                     isExpanded
                       ? 'border-black/30 dark:border-white/25 bg-white dark:bg-[#161615]'
                       : 'border-black/15 dark:border-white/12 bg-white/70 dark:bg-[#141413] hover:border-black/30 dark:hover:border-white/25 hover:bg-white dark:hover:bg-[#181816]'
-                  } ${hasSkillMatch ? 'ring-2 ring-[var(--text-muted)]' : ''}`}
+                  }`}
                 >
                   {/* Card Header (Clickable Accordion Trigger) */}
                   <div
@@ -237,13 +191,6 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-black/[0.04] border border-[var(--text-muted)]/25 dark:border-[#ff705e]/30 px-3 py-1 font-mono text-xs font-semibold text-[var(--text-muted)]">
                             <span className="h-2 w-2 rounded-full bg-[var(--text-muted)] animate-pulse" />
                             {meta.badge}
-                          </span>
-                        )}
-
-                        {hasSkillMatch && (
-                          <span className="inline-flex items-center gap-1 bg-[var(--text-muted)] text-white text-[11px] font-mono uppercase px-2.5 py-0.5 rounded-full font-semibold shadow-sm">
-                            <Check className="h-3 w-3" />
-                            Skill Match
                           </span>
                         )}
                       </div>
@@ -281,41 +228,11 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
                       </div>
                     </div>
 
-                    {/* Key Stat Badges Row - Clean Restrained Contrast */}
-                    {meta.keyStats && meta.keyStats.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-2 pt-1">
-                        {meta.keyStats.map((stat, i) => (
-                          <span
-                            key={i}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.04] px-3 py-1 font-mono text-xs font-medium text-[#151514] dark:text-[#f4f0e8]"
-                          >
-                            <TrendingUp className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
-                            <span>{stat}</span>
-                          </span>
-                        ))}
-                      </div>
-                    )}
-
-                    {/* Tech Stack Pills - Restrained Monochromatic Aesthetic */}
-                    {meta.tags && meta.tags.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                        {meta.tags.map((tag) => {
-                          const isTagMatch =
-                            selectedSkill && tag.toLowerCase().includes(selectedSkill.toLowerCase());
-                          return (
-                            <span
-                              key={tag}
-                              className={`rounded-md px-2.5 py-0.5 font-mono text-xs transition-colors border ${
-                                isTagMatch
-                                  ? 'bg-[var(--text-muted)] text-white border-[var(--text-muted)] font-semibold'
-                                  : 'border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] text-[#6c6b64] dark:text-[#a8a69e] hover:border-black/25 dark:hover:border-white/20 hover:text-[#151514] dark:hover:text-[#f4f0e8]'
-                              }`}
-                            >
-                              {tag}
-                            </span>
-                          );
-                        })}
-                      </div>
+                    {/* Key stats and stack as one mono line */}
+                    {((meta.keyStats?.length ?? 0) > 0 || (meta.tags?.length ?? 0) > 0) && (
+                      <p className="m-0 font-mono text-xs leading-relaxed text-[var(--text-secondary)]">
+                        {[...(meta.keyStats ?? []), ...(meta.tags ?? [])].join(' · ')}
+                      </p>
                     )}
                   </div>
 
@@ -341,22 +258,14 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
 
                           <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0">
                             {job.bullets.map((bullet: string, i: number) => {
-                              const isBulletMatch =
-                                selectedSkill &&
-                                bullet.toLowerCase().includes(selectedSkill.toLowerCase());
-
                               return (
                                 <li
                                   key={i}
-                                  className={`flex items-start gap-3 text-sm sm:text-[15px] leading-relaxed ${
-                                    isBulletMatch
-                                      ? 'font-semibold text-[#151514] dark:text-white'
-                                      : 'text-[#2c2b28] dark:text-[#f4f0e8]'
-                                  }`}
+                                  className="flex items-start gap-3 text-sm leading-relaxed text-[#2c2b28] dark:text-[#f4f0e8] sm:text-[15px]"
                                 >
                                   <CheckCircle2 className="mt-1 h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
                                   <div className="min-w-0 flex-1">
-                                    {formatBulletWithHighlights(bullet, selectedSkill)}
+                                    {formatBulletWithHighlights(bullet)}
                                   </div>
                                 </li>
                               );
