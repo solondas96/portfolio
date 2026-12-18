@@ -119,7 +119,6 @@ export default function ProjectTerminal({ onPlayProject, onExit }: ProjectTermin
           text: [
             'COMMUNICATION HANDLES:',
             '  Email:    solondas96@gmail.com',
-            '  Phone:    +91-7008482584',
             '  LinkedIn: https://linkedin.com/in/solondas',
             '  GitHub:    https://github.com/solondas96',
             '  Medium:     https://medium.com/@solondas96 (The Datum Theory)',

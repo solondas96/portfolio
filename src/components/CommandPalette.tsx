@@ -6,7 +6,6 @@ import {
   Moon,
   Sun,
   Mail,
-  Phone,
   ArrowUpRight,
   Sparkles,
   Layers,
@@ -101,14 +100,6 @@ export default function CommandPalette({ isOpen, onClose, onOpenResume }: Comman
       category: 'Actions',
       icon: copiedAction === 'email' ? Check : Mail,
       action: () => copyToClipboard('solondas96@gmail.com', 'email'),
-    },
-    {
-      id: 'copy-phone',
-      title: copiedAction === 'phone' ? 'Phone Copied!' : 'Copy Phone Number',
-      subtitle: '+91-7008482584',
-      category: 'Actions',
-      icon: copiedAction === 'phone' ? Check : Phone,
-      action: () => copyToClipboard('+91-7008482584', 'phone'),
     },
 
     // Navigation

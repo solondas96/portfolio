@@ -1,19 +1,26 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowDown, ArrowUpRight, Mail, Phone, Check, FileText, Clock } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Mail, FileText, Clock } from 'lucide-react';
 import DataFlowCanvas from './DataFlowCanvas';
 import ImpactStrip, { ImpactItem } from './ImpactStrip';
+
+export interface Availability {
+  open: boolean;
+  roles: string;
+  location: string;
+}
 
 export default function Hero({
   data,
   achievements = [],
+  availability,
   onOpenResume,
 }: {
   data: any;
   achievements?: ImpactItem[];
+  availability?: Availability;
   onOpenResume?: () => void;
 }) {
-  const [copied, setCopied] = useState(false);
   const [localTime, setLocalTime] = useState('');
   const reduceMotion = useReducedMotion();
 
@@ -45,11 +52,6 @@ export default function Hero({
     return () => clearInterval(interval);
   }, []);
 
-  const handleCopyPhone = () => {
-    navigator.clipboard.writeText('+91-7008482584');
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
 
   return (
     <section className="portfolio-hero relative flex min-h-screen flex-col justify-end px-5 pb-10 pt-28 sm:px-8 lg:px-12 overflow-hidden">
@@ -63,17 +65,19 @@ export default function Hero({
         >
           {/* Status and Location Badges */}
           <div className="flex flex-wrap items-center gap-3">
-            <motion.div
-              animate={{ y: [0, -2, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              className="inline-flex w-fit items-center gap-2 border border-[#e34f3c]/40 px-3 py-1.5 text-xs font-mono font-medium text-[#a52f21] dark:text-[#ff705e]"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#e34f3c] opacity-75"></span>
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#e34f3c]"></span>
-              </span>
-              <span>Available for Leadership Opportunities</span>
-            </motion.div>
+            {availability?.open && (
+              <motion.div
+                animate={{ y: [0, -2, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                className="inline-flex w-fit items-center gap-2 border border-[#e34f3c]/40 px-3 py-1.5 text-xs font-mono font-medium text-[#a52f21] dark:text-[#ff705e]"
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#e34f3c] opacity-75"></span>
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#e34f3c]"></span>
+                </span>
+                <span>Available for {availability.roles}</span>
+              </motion.div>
+            )}
 
             {localTime && (
               <div className="hidden sm:inline-flex items-center gap-2 border border-black/15 dark:border-white/15 px-3 py-1.5 text-xs font-mono text-[#6c6b64] dark:text-[#78766e]">
@@ -137,19 +141,6 @@ export default function Hero({
             <span>Email</span>
             <Mail className="h-4 w-4 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
           </motion.a>
-
-          {/* Phone */}
-          <motion.button
-            onClick={handleCopyPhone}
-            className="group inline-flex cursor-pointer items-center justify-center gap-2 border border-black/30 dark:border-white/30 px-5 py-3 text-sm font-semibold text-[#151514] dark:text-[#f4f0e8] transition-colors hover:border-[#e34f3c] hover:text-[#e34f3c]"
-          >
-            <span>{copied ? 'Copied!' : '+91-7008482584'}</span>
-            {copied ? (
-              <Check className="h-4 w-4 text-emerald-700" />
-            ) : (
-              <Phone className="h-4 w-4 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
-            )}
-          </motion.button>
 
           {/* External Links */}
           {data.links?.map((link: any, index: number) => (

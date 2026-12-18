@@ -7,8 +7,11 @@ interface Testimonial {
   title: string;
   date: string;
   text: string;
+  excerpt?: string;
   category?: 'leadership' | 'architecture' | 'product';
 }
+
+const LINKEDIN_RECOMMENDATIONS_URL = 'https://www.linkedin.com/in/solondas/details/recommendations/';
 
 const CATEGORIES = [
   { id: 'all', label: 'All Reviews' },
@@ -20,6 +23,8 @@ const CATEGORIES = [
 export default function Testimonials({ data }: { data: Testimonial[] }) {
   const [activeTab, setActiveTab] = useState('all');
   const [expanded, setExpanded] = useState(false);
+  // Which cards have their full text open (keyed by testimonial name).
+  const [openCards, setOpenCards] = useState<Record<string, boolean>>({});
 
   // Classify testimonials by persona if not explicit
   const categorizedData = useMemo(() => {
@@ -118,8 +123,20 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
               <div>
                 <MessageSquareQuote className="mb-5 h-7 w-7 text-[#e34f3c]" />
                 <p className="text-base leading-relaxed text-[#4d4c47] dark:text-[#b5b2a8] whitespace-pre-line">
-                  "{testimonial.text}"
+                  "{openCards[testimonial.name] || !testimonial.excerpt ? testimonial.text : testimonial.excerpt}"
                 </p>
+                {testimonial.excerpt && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpenCards((prev) => ({ ...prev, [testimonial.name]: !prev[testimonial.name] }))
+                    }
+                    aria-expanded={!!openCards[testimonial.name]}
+                    className="mt-3 font-mono text-xs font-semibold text-[#e34f3c] hover:underline"
+                  >
+                    {openCards[testimonial.name] ? 'Show less' : 'Read full'}
+                  </button>
+                )}
               </div>
 
               <div className="mt-6 flex flex-col gap-1 border-t border-black/15 dark:border-white/15 pt-5">
@@ -161,6 +178,17 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
             </button>
           </div>
         )}
+
+        <div className="flex justify-center">
+          <a
+            href={LINKEDIN_RECOMMENDATIONS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-[#151514] dark:text-[#f4f0e8] hover:text-[#e34f3c] transition-colors"
+          >
+            See all recommendations on LinkedIn
+          </a>
+        </div>
       </div>
     </section>
   );

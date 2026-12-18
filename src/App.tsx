@@ -97,6 +97,7 @@ function PortfolioContent() {
           <Hero
             data={resumeData.basics}
             achievements={(resumeData.achievements as any[]).filter((a) => a.featured)}
+            availability={(resumeData as any).availability}
             onOpenResume={() => setIsResumeOpen(true)}
           />
         </div>
@@ -157,7 +158,12 @@ function PortfolioContent() {
         <Photography />
 
         <div id="contact">
-          <ClosingCTA email={resumeData.basics.email} links={resumeData.basics.links} />
+          <ClosingCTA
+            email={resumeData.basics.email}
+            links={resumeData.basics.links}
+            availability={(resumeData as any).availability}
+            calendly={(resumeData.basics as any).calendly}
+          />
         </div>
       </main>
 
