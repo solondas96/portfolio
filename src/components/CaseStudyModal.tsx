@@ -148,7 +148,7 @@ export default function CaseStudyModal({ caseStudy, onClose }: CaseStudyModalPro
               <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#6c6b64] dark:text-[#78766e]">
                   <Award className="h-4 w-4 text-[var(--text-muted)]" />
-                  <span>Verified Outcomes & Business Impact</span>
+                  <span>Outcomes & Business Impact</span>
                 </div>
                 <ul className="flex flex-col gap-2.5">
                   {caseStudy.impact.map((imp, idx) => (

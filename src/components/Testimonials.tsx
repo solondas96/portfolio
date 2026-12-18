@@ -96,14 +96,14 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
         </div>
 
         {/* Grid Cards */}
-        <div className="grid grid-cols-1 border-t border-black/20 dark:border-white/20 md:grid-cols-2">
+        <div className="grid grid-cols-1 border-t border-black/20 dark:border-white/20 md:auto-rows-fr md:grid-cols-2">
           {displayedData.map((testimonial, index) => (
             <motion.div
               key={`${activeTab}-${index}`}
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4, delay: (index % 4) * 0.08 }}
-              className="group flex min-h-80 flex-col justify-between gap-6 border-b border-black/20 dark:border-white/20 py-7 md:px-7 md:odd:border-r md:first:pl-0 hover:bg-black/[0.015] dark:hover:bg-white/[0.015] transition-colors"
+              className="group flex h-full min-h-80 flex-col justify-between gap-6 border-b border-black/20 dark:border-white/20 py-7 md:px-7 md:odd:border-r md:first:pl-0 hover:bg-black/[0.015] dark:hover:bg-white/[0.015] transition-colors"
             >
               <div>
                 <MessageSquareQuote className="mb-5 h-7 w-7 text-[var(--text-muted)]" />
@@ -127,12 +127,9 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
               <div className="mt-6 flex flex-col gap-1 border-t border-black/15 dark:border-white/15 pt-5">
                 <h3 className="font-bold text-[#151514] dark:text-[#f4f0e8] flex items-center justify-between">
                   <span>{testimonial.name}</span>
-                  <span className="font-mono text-[10px] uppercase text-[var(--text-muted)] tracking-wider">
-                    Verified
-                  </span>
                 </h3>
                 <p
-                  className="text-xs font-medium text-[var(--text-muted)] line-clamp-2"
+                  className="min-h-8 text-xs font-medium text-[var(--text-muted)] line-clamp-2"
                   title={testimonial.title}
                 >
                   {testimonial.title}
@@ -169,7 +166,7 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
             href={LINKEDIN_RECOMMENDATIONS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-[#151514] dark:text-[#f4f0e8] hover:text-[var(--accent)] transition-colors"
+            className="inline-flex items-center gap-2 border border-black/30 dark:border-white/30 px-6 py-3 text-xs font-semibold text-[#151514] dark:text-[#f4f0e8] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
           >
             See all recommendations on LinkedIn
           </a>
