@@ -93,11 +93,13 @@
   "achievements": [
     {
       "title": "Platform Cost Reduction",
+      "featured": true,
       "metric": "51.2%",
       "context": "Optimized ACDC Spark workloads to reduce monthly platform cost from $26.9K to $13.1K by profiling execution plans, replacing UDFs with native functions, and shifting to incremental loads."
     },
     {
       "title": "Revenue Impact",
+      "featured": true,
       "metric": "$1.7M",
       "context": "Net revenue gain through marketing optimization data platform."
     },
@@ -108,11 +110,13 @@
     },
     {
       "title": "Operational Efficiency",
+      "featured": true,
       "metric": "98%",
       "context": "Reduction in manual scheduling effort via automation tooling."
     },
     {
       "title": "Processing Optimization",
+      "featured": true,
       "metric": "90%",
       "context": "Reduction in loan approval time using ML-powered scoring models."
     }

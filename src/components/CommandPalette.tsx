@@ -139,7 +139,7 @@ export default function CommandPalette({ isOpen, onClose, onOpenResume }: Comman
       subtitle: '51.2% cost reduction, $1.7M revenue, 90% loan turnaround',
       category: 'Navigation',
       icon: Award,
-      action: () => navigateTo('achievements'),
+      action: () => navigateTo('hero'),
     },
     {
       id: 'nav-writing',

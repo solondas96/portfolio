@@ -4,14 +4,12 @@ import TrustStrip from './components/TrustStrip';
 import Hero from './components/Hero';
 import Experience from './components/Experience';
 import CaseStudies from './components/CaseStudies';
-import Achievements from './components/Achievements';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
 import Writing from './components/Writing';
 import Photography from './components/Photography';
 import Leadership from './components/Leadership';
 import Education from './components/Education';
-import Certifications from './components/Certifications';
 import Testimonials from './components/Testimonials';
 import ClosingCTA from './components/ClosingCTA';
 import ResumeModal from './components/ResumeModal';
@@ -38,20 +36,18 @@ function PortfolioContent() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Determine which sections to show based on data
+  // Determine which sections to show based on data.
+  // Photography has no nav entry (it sits near the bottom, see Phase 6).
   const availableSections = [
     { id: 'hero', label: 'Hero', show: true },
     { id: 'experience', label: 'Experience', show: !!resumeData.experience?.length },
     { id: 'case-studies', label: 'Case Studies', show: true },
-    { id: 'leadership', label: 'Leadership', show: !!(resumeData as any).leadership?.length },
-    { id: 'achievements', label: 'Impact', show: !!resumeData.achievements?.length },
     { id: 'projects', label: 'Projects', show: PROJECTS_DATA.length > 0 },
     { id: 'skills', label: 'Capabilities', show: !!resumeData.skills?.length },
     { id: 'writing', label: 'Writing', show: true },
-    { id: 'photography', label: 'Photography', show: true },
     { id: 'testimonials', label: 'Testimonials', show: !!(resumeData as any).testimonials?.length },
-    { id: 'education', label: 'Education', show: !!resumeData.education?.length },
-    { id: 'certifications', label: 'Certifications', show: !!resumeData.certifications?.length },
+    { id: 'education', label: 'Education', show: !!(resumeData.education?.length || resumeData.certifications?.length) },
+    { id: 'contact', label: 'Contact', show: true },
   ].filter((s) => s.show);
 
   useEffect(() => {
@@ -92,6 +88,7 @@ function PortfolioContent() {
         <div id="hero">
           <Hero
             data={resumeData.basics}
+            achievements={(resumeData.achievements as any[]).filter((a) => a.featured)}
             onOpenResume={() => setIsResumeOpen(true)}
           />
         </div>
@@ -104,6 +101,9 @@ function PortfolioContent() {
               data={resumeData.experience}
               selectedSkill={selectedSkill}
             />
+            {!!(resumeData as any).leadership?.length && (
+              <Leadership data={(resumeData as any).leadership} />
+            )}
           </div>
         )}
 
@@ -111,18 +111,6 @@ function PortfolioContent() {
         <div id="case-studies">
           <CaseStudies />
         </div>
-
-        {!!(resumeData as any).leadership?.length && (
-          <div id="leadership">
-            <Leadership data={(resumeData as any).leadership} />
-          </div>
-        )}
-
-        {!!resumeData.achievements?.length && (
-          <div id="achievements">
-            <Achievements data={resumeData.achievements} />
-          </div>
-        )}
 
         {PROJECTS_DATA.length > 0 && (
           <div id="projects">
@@ -156,19 +144,15 @@ function PortfolioContent() {
           </div>
         )}
 
-        {!!resumeData.education?.length && (
+        {!!(resumeData.education?.length || resumeData.certifications?.length) && (
           <div id="education">
-            <Education data={resumeData.education} />
+            <Education data={resumeData.education} certifications={resumeData.certifications} />
           </div>
         )}
 
-        {!!resumeData.certifications?.length && (
-          <div id="certifications">
-            <Certifications data={resumeData.certifications} />
-          </div>
-        )}
-
-        <ClosingCTA email={resumeData.basics.email} links={resumeData.basics.links} />
+        <div id="contact">
+          <ClosingCTA email={resumeData.basics.email} links={resumeData.basics.links} />
+        </div>
       </main>
 
       <footer className="portfolio-footer py-8">

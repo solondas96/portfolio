@@ -2,8 +2,17 @@ import React, { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowDown, ArrowUpRight, Mail, Phone, Check, FileText, Clock } from 'lucide-react';
 import DataFlowCanvas from './DataFlowCanvas';
+import ImpactStrip, { ImpactItem } from './ImpactStrip';
 
-export default function Hero({ data, onOpenResume }: { data: any; onOpenResume?: () => void }) {
+export default function Hero({
+  data,
+  achievements = [],
+  onOpenResume,
+}: {
+  data: any;
+  achievements?: ImpactItem[];
+  onOpenResume?: () => void;
+}) {
   const [copied, setCopied] = useState(false);
   const [localTime, setLocalTime] = useState('');
   const reduceMotion = useReducedMotion();
@@ -91,6 +100,8 @@ export default function Hero({ data, onOpenResume }: { data: any; onOpenResume?:
         >
           {data.summary}
         </motion.p>
+
+        <ImpactStrip items={achievements} />
 
         <motion.div
           {...entrance}

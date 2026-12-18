@@ -1,55 +1,29 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
 
-export default function Leadership({ data }: { data: any[] }) {
+// Compact "How I lead" block, rendered at the end of the Experience section.
+export default function Leadership({ data }: { data: { area: string; details: string }[] }) {
   if (!data || data.length === 0) return null;
 
   return (
-    <section id="leadership" className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="grid gap-5 border-t border-black/20 pt-5 lg:grid-cols-[1fr_2fr]"
-        >
-          <p className="section-kicker">Leadership</p>
-          <div>
-            <h2 className="section-title">Direction is part of the deliverable.</h2>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#4d4c47] sm:text-lg">
-              I build clarity across product, platforms, and the people who operate them.
-            </p>
-          </div>
-        </motion.div>
-
-        <div className="grid grid-cols-1 border-t border-black/20 md:grid-cols-3">
-          {data.map((item, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group flex min-h-56 flex-col gap-8 border-b border-black/20 py-6 md:px-6 md:border-r md:first:pl-0 md:last:border-r-0"
-            >
-              <div className="flex items-start justify-between gap-5">
-                <span className="section-kicker">0{index + 1}</span>
-                <ArrowUpRight className="h-5 w-5 text-[#e34f3c] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
-              </div>
-              <div className="flex flex-col gap-3">
-                <h3 className="text-2xl font-medium text-[#151514]">
-                  {item.area}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#4d4c47]">
-                  {item.details}
-                </p>
-              </div>
-            </motion.div>
+    <div className="mx-auto w-full max-w-[1440px] px-5 pb-20 sm:px-8 lg:px-12 lg:pb-28">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-80px' }}
+        transition={{ duration: 0.5 }}
+        className="grid gap-6 border-t border-black/20 dark:border-white/20 pt-5 lg:grid-cols-[1fr_2fr]"
+      >
+        <p className="section-kicker">How I lead</p>
+        <ul className="flex flex-col divide-y divide-black/10 dark:divide-white/10">
+          {data.map((item) => (
+            <li key={item.area} className="grid gap-2 py-4 sm:grid-cols-[200px_1fr] sm:gap-6">
+              <h3 className="text-base font-medium text-[#151514] dark:text-[#f4f0e8]">{item.area}</h3>
+              <p className="text-sm leading-relaxed text-[#4d4c47] dark:text-[#b5b2a8]">{item.details}</p>
+            </li>
           ))}
-        </div>
-      </div>
-    </section>
+        </ul>
+      </motion.div>
+    </div>
   );
 }

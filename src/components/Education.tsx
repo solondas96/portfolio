@@ -1,8 +1,15 @@
 import React from 'react';
 import { motion } from 'motion/react';
 
-export default function Education({ data }: { data: any[] }) {
-  if (!data || data.length === 0) return null;
+// One section for Education, with certifications as a sub-list.
+export default function Education({
+  data,
+  certifications = [],
+}: {
+  data: { degree: string; institution: string; dates: string }[];
+  certifications?: string[];
+}) {
+  if ((!data || data.length === 0) && certifications.length === 0) return null;
 
   return (
     <section id="education" className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
@@ -23,28 +30,44 @@ export default function Education({ data }: { data: any[] }) {
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 border-t border-black/20 sm:grid-cols-2 lg:grid-cols-3">
-          {data.map((edu, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="flex min-h-52 flex-col justify-between gap-8 border-b border-black/20 py-6 sm:px-6 sm:odd:border-r sm:first:pl-0 lg:nth-[3n]:border-r-0"
-            >
-              <div className="flex flex-col gap-2">
-                <p className="section-kicker">{edu.dates}</p>
-                <h3 className="text-xl font-medium text-[#151514]">
-                  {edu.degree}
-                </h3>
-                <p className="text-base font-medium text-[#e34f3c]">
-                  {edu.institution}
-                </p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+        {data.length > 0 && (
+          <div className="grid grid-cols-1 border-t border-black/20 sm:grid-cols-2 lg:grid-cols-3">
+            {data.map((edu, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="flex min-h-52 flex-col justify-between gap-8 border-b border-black/20 py-6 sm:px-6 sm:odd:border-r sm:first:pl-0 lg:nth-[3n]:border-r-0"
+              >
+                <div className="flex flex-col gap-2">
+                  <p className="section-kicker">{edu.dates}</p>
+                  <h3 className="text-xl font-medium text-[#151514]">
+                    {edu.degree}
+                  </h3>
+                  <p className="text-base font-medium text-[#e34f3c]">
+                    {edu.institution}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        )}
+
+        {certifications.length > 0 && (
+          <div className="flex flex-col gap-4">
+            <p className="section-kicker">Certifications</p>
+            <ul className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+              {certifications.map((cert) => (
+                <li key={cert} className="flex items-center gap-3 border-b border-black/10 dark:border-white/10 py-3">
+                  <span className="h-2 w-2 shrink-0 bg-[#e34f3c]" />
+                  <span className="text-base font-medium text-[#151514] dark:text-[#f4f0e8]">{cert}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );
