@@ -64,7 +64,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             {/* Header */}
             <div className="flex items-center justify-between border-b border-black/15 dark:border-white/15 px-5 py-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-8 w-8 items-center justify-center bg-[#e34f3c] text-white">
+                <div className="flex h-8 w-8 items-center justify-center bg-[var(--text-muted)] text-white">
                   <FileText className="h-4 w-4" />
                 </div>
                 <div>
@@ -81,7 +81,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 <a
                   href={resumePdf}
                   download="Solon_Das_Resume.pdf"
-                  className="inline-flex items-center gap-1.5 bg-[#151514] dark:bg-[#f4f0e8] px-3 py-1.5 text-xs font-semibold text-white dark:text-[#141413] hover:bg-[#e34f3c] dark:hover:bg-[#e34f3c] dark:hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 bg-[#151514] dark:bg-[#f4f0e8] px-3 py-1.5 text-xs font-semibold text-white dark:text-[#141413] hover:bg-[var(--accent)] dark:hover:bg-[var(--accent)] dark:hover:text-white transition-colors"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>Download PDF</span>
@@ -90,7 +90,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                   href={resumePdf}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden sm:inline-flex items-center gap-1.5 border border-black/20 dark:border-white/20 px-3 py-1.5 text-xs font-semibold text-[#151514] dark:text-[#f4f0e8] hover:border-[#e34f3c] hover:text-[#e34f3c] transition-colors"
+                  className="hidden sm:inline-flex items-center gap-1.5 border border-black/20 dark:border-white/20 px-3 py-1.5 text-xs font-semibold text-[#151514] dark:text-[#f4f0e8] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   <span>Open Tab</span>
@@ -98,7 +98,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 <button
                   onClick={onClose}
                   aria-label="Close modal"
-                  className="flex h-8 w-8 items-center justify-center border border-black/20 dark:border-white/20 text-[#151514] dark:text-[#f4f0e8] hover:bg-[#e34f3c] hover:border-[#e34f3c] hover:text-white transition-colors"
+                  className="flex h-8 w-8 items-center justify-center border border-black/20 dark:border-white/20 text-[#151514] dark:text-[#f4f0e8] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white transition-colors"
                 >
                   <X className="h-4 w-4" />
                 </button>

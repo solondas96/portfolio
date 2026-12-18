@@ -63,13 +63,13 @@ export default function ImpactStrip({ items }: { items: ImpactItem[] }) {
   if (!items.length) return null;
 
   return (
-    <dl className="grid w-full max-w-3xl grid-cols-2 gap-x-6 gap-y-5 border-t border-black/20 dark:border-white/20 pt-5 sm:grid-cols-4">
+    <dl className="grid w-full max-w-2xl grid-cols-2 gap-x-6 gap-y-5 border-t border-black/20 dark:border-white/20 pt-5 sm:grid-cols-4">
       {items.map((item) => (
         <div key={item.title} className="flex flex-col gap-1.5">
           <dt className="order-2 font-mono text-[11px] uppercase tracking-wider text-[#6c6b64] dark:text-[#a8a69e]">
             {item.title}
           </dt>
-          <dd className="order-1 m-0 font-mono text-3xl font-medium tracking-tight text-[#151514] dark:text-[#f4f0e8] sm:text-4xl">
+          <dd className="order-1 m-0 font-mono text-3xl font-medium text-[var(--accent)] sm:text-4xl">
             <Counter value={item.metric} />
           </dd>
         </div>

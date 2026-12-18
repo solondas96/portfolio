@@ -2,6 +2,7 @@ import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight, Cpu, Sparkles, TrendingDown } from 'lucide-react';
 import { CASE_STUDIES, CaseStudy } from '../data/caseStudies';
+import SectionHeader from './SectionHeader';
 
 // Code-split: fetched the first time a case study is opened.
 const CaseStudyModal = lazy(() => import('./CaseStudyModal'));
@@ -22,26 +23,14 @@ export default function CaseStudies() {
 
   return (
     <>
-      <section id="case-studies" className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-12">
+      <section className="portfolio-section px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8">
           {/* Section Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.6 }}
-            className="grid gap-5 border-t border-black/20 dark:border-white/20 pt-5 lg:grid-cols-[1fr_2fr]"
-          >
-            <p className="section-kicker">Architecture Spotlight</p>
-            <div>
-              <h2 className="section-title text-[#151514] dark:text-[#f4f0e8]">
-                Systems designed for scale, precision, and business impact.
-              </h2>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#4d4c47] dark:text-[#b5b2a8] sm:text-lg">
-                Interactive architecture deep-dives highlighting the engineering decisions, pipelines, and verified outcomes behind my marquee platform builds.
-              </p>
-            </div>
-          </motion.div>
+          <SectionHeader
+            kicker="Architecture Spotlight"
+            title="Systems designed for scale, precision, and business impact."
+            description="Interactive architecture deep-dives highlighting the engineering decisions, pipelines, and verified outcomes behind my marquee platform builds."
+          />
 
           {/* Cards Grid */}
           <div className="grid grid-cols-1 border-t border-black/20 dark:border-white/20 lg:grid-cols-3">
@@ -59,10 +48,10 @@ export default function CaseStudies() {
                   <div className="flex flex-col gap-6">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <div className="flex h-8 w-8 items-center justify-center border border-black/20 dark:border-white/20 text-[#e34f3c]">
+                        <div className="flex h-8 w-8 items-center justify-center border border-black/20 dark:border-white/20 text-[var(--text-muted)]">
                           <Icon className="h-4 w-4" />
                         </div>
-                        <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#e34f3c]">
+                        <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                           {study.organization}
                         </span>
                       </div>
@@ -72,7 +61,7 @@ export default function CaseStudies() {
                     </div>
 
                     <div>
-                      <h3 className="text-xl font-medium leading-snug text-[#151514] dark:text-[#f4f0e8] group-hover:text-[#e34f3c] transition-colors">
+                      <h3 className="text-xl font-medium leading-snug text-[#151514] dark:text-[#f4f0e8] group-hover:text-[var(--accent)] transition-colors">
                         {study.title}
                       </h3>
                       <p className="mt-3 text-sm leading-relaxed text-[#4d4c47] dark:text-[#b5b2a8]">
@@ -87,29 +76,22 @@ export default function CaseStudies() {
                           <span className="text-[10px] font-mono uppercase tracking-wider text-[#6c6b64] dark:text-[#78766e]">
                             {m.label}
                           </span>
-                          <span className="text-base font-bold text-[#e34f3c]">
+                          <span className="text-base font-bold text-[var(--text-primary)]">
                             {m.value}
                           </span>
                         </div>
                       ))}
                     </div>
 
-                    <div className="flex flex-wrap gap-1.5">
-                      {study.techStack.slice(0, 4).map((tech, ti) => (
-                        <span
-                          key={ti}
-                          className="border border-black/15 dark:border-white/15 px-2 py-0.5 text-[11px] font-mono text-[#4d4c47] dark:text-[#a8a69d]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+                    <p className="m-0 font-mono text-[11px] leading-relaxed text-[#4d4c47] dark:text-[#a8a69d]">
+                      {study.techStack.slice(0, 4).join(' · ')}
+                    </p>
                   </div>
 
-                  <div className="pt-6 mt-6 border-t border-black/10 dark:border-white/10">
+                  <div className="pt-6 mt-6">
                     <button
                       onClick={() => setSelectedCaseStudy(study)}
-                      className="inline-flex w-full items-center justify-between bg-[#151514] dark:bg-[#f4f0e8] px-4 py-2.5 text-xs font-semibold text-white dark:text-[#141413] hover:bg-[#e34f3c] dark:hover:bg-[#e34f3c] dark:hover:text-white transition-colors"
+                      className="inline-flex w-full items-center justify-between bg-[#151514] dark:bg-[#f4f0e8] px-4 py-2.5 text-xs font-semibold text-white dark:text-[#141413] hover:bg-[var(--accent)] dark:hover:bg-[var(--accent)] dark:hover:text-white transition-colors"
                     >
                       <span>Explore Architecture</span>
                       <ArrowUpRight className="h-4 w-4" />

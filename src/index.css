@@ -6,9 +6,11 @@
 @theme {
   --font-sans: "DM Sans", sans-serif;
   --font-display: "DM Sans", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
 }
 
 :root {
+  --accent: #e34f3c;
   --bg-main: #f4f0e8;
   --bg-grid: rgba(21, 21, 20, 0.035);
   --bg-section-start: rgba(244, 240, 232, 0.94);
@@ -33,6 +35,7 @@
 
 html.dark,
 [data-theme="dark"] {
+  --accent: #ff705e;
   --bg-main: #0e0e0d;
   --bg-grid: rgba(244, 240, 232, 0.045);
   --bg-section-start: rgba(14, 14, 13, 0.96);
@@ -101,12 +104,18 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+/* Section rhythm: major sections get the full band, minor ones a shorter one. */
 .portfolio-section {
+  padding-block: clamp(3.5rem, 5vw, 4.75rem);
   background: linear-gradient(90deg, var(--bg-section-start), var(--bg-section-end));
 }
 
+.portfolio-section--minor {
+  padding-block: clamp(2.25rem, 3.5vw, 3.25rem);
+}
+
 .portfolio-hero-title {
-  font-size: clamp(3.2rem, 8.4vw, 8.25rem);
+  font-size: clamp(2.56rem, 6.7vw, 6.6rem);
   font-weight: 500;
   letter-spacing: 0;
   line-height: 0.92;
@@ -123,7 +132,7 @@ body {
 }
 
 .section-kicker {
-  color: #e34f3c;
+  color: var(--text-muted);
   font-family: "DM Mono", monospace;
   font-size: 0.7rem;
   font-weight: 500;
@@ -139,13 +148,18 @@ body {
   line-height: 0.95;
 }
 
+.section-title--minor {
+  font-size: clamp(1.9rem, 3.4vw, 3.25rem);
+  line-height: 1;
+}
+
 @media (max-width: 640px) {
   .portfolio-shell {
     background-size: 22px 22px;
   }
 
   .portfolio-hero-title {
-    font-size: clamp(3rem, 15vw, 4.7rem);
+    font-size: clamp(1.92rem, 10.4vw, 3.76rem);
   }
 }
 
@@ -236,7 +250,7 @@ html.dark .border-black\/50 {
 
 .portfolio-shell [class*="text-cyan-"],
 .portfolio-shell [class*="text-orange-"] {
-  color: #e34f3c !important;
+  color: var(--text-secondary) !important;
 }
 
 .portfolio-shell [class*="shadow-"] {

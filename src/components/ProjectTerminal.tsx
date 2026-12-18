@@ -170,7 +170,7 @@ export default function ProjectTerminal({ onPlayProject, onExit }: ProjectTermin
           type: 'output',
           component: (
             <div className="my-2 flex flex-col gap-2 font-mono text-xs">
-              <div className="grid grid-cols-[100px_1fr_100px_90px] border-b border-white/20 pb-1 text-[#e34f3c] font-semibold">
+              <div className="grid grid-cols-[100px_1fr_100px_90px] border-b border-white/20 pb-1 text-[var(--text-muted)] font-semibold">
                 <span>IDENTIFIER</span>
                 <span>PROJECT / REPO</span>
                 <span>LANGUAGE</span>
@@ -188,7 +188,7 @@ export default function ProjectTerminal({ onPlayProject, onExit }: ProjectTermin
                     {p.isPlayable ? (
                       <button
                         onClick={() => onPlayProject(p)}
-                        className="inline-flex items-center gap-1 text-[11px] bg-[#e34f3c] text-white px-1.5 py-0.5 rounded hover:bg-[#ff705e]"
+                        className="inline-flex items-center gap-1 text-[11px] bg-[var(--text-muted)] text-white px-1.5 py-0.5 rounded hover:bg-[#ff705e]"
                       >
                         <Play className="h-2.5 w-2.5" /> Play
                       </button>
@@ -253,7 +253,7 @@ export default function ProjectTerminal({ onPlayProject, onExit }: ProjectTermin
             type: 'output',
             component: (
               <div className="my-2 p-3 rounded border border-white/15 bg-black/40 font-mono text-xs">
-                <p className="text-lg font-bold text-[#e34f3c]">{target.title}</p>
+                <p className="text-lg font-bold text-[var(--text-muted)]">{target.title}</p>
                 <p className="text-[#3a7065] font-semibold mt-0.5">{target.tagline}</p>
                 <p className="mt-2 text-neutral-300 leading-relaxed">{target.description}</p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
@@ -448,7 +448,7 @@ export default function ProjectTerminal({ onPlayProject, onExit }: ProjectTermin
           <div className="flex items-center gap-1.5">
             <button
               onClick={onExit}
-              className="h-3 w-3 rounded-full bg-[#e34f3c] hover:opacity-80"
+              className="h-3 w-3 rounded-full bg-[var(--text-muted)] hover:opacity-80"
               title="Close Terminal"
             />
             <span className="h-3 w-3 rounded-full bg-[#cd9f28]" />
@@ -476,7 +476,7 @@ export default function ProjectTerminal({ onPlayProject, onExit }: ProjectTermin
               executeCommand(qa.cmd);
               inputRef.current?.focus({ preventScroll: true });
             }}
-            className="rounded border border-white/20 bg-white/5 px-2 py-0.5 text-neutral-300 hover:border-[#e34f3c] hover:bg-[#e34f3c]/20 hover:text-white transition-colors"
+            className="rounded border border-white/20 bg-white/5 px-2 py-0.5 text-neutral-300 hover:border-[var(--accent)] hover:bg-[var(--accent)]/20 hover:text-white transition-colors"
           >
             {qa.label}
           </button>
@@ -504,7 +504,7 @@ export default function ProjectTerminal({ onPlayProject, onExit }: ProjectTermin
               <p className="text-emerald-300 font-semibold">{out.text}</p>
             )}
             {out.type === 'banner' && (
-              <pre className="text-[#e34f3c] font-semibold whitespace-pre-wrap">{out.text}</pre>
+              <pre className="text-white font-semibold whitespace-pre-wrap">{out.text}</pre>
             )}
             {out.component}
           </div>
@@ -520,7 +520,7 @@ export default function ProjectTerminal({ onPlayProject, onExit }: ProjectTermin
             value={inputVal}
             onChange={(e) => setInputVal(e.target.value)}
             onKeyDown={handleKeyDown}
-            className="flex-1 bg-transparent text-white outline-none caret-[#e34f3c] font-mono"
+            className="flex-1 bg-transparent text-white outline-none caret-[var(--text-primary)] font-mono"
             placeholder="Type a command (e.g. 'play xoxo', 'ls', 'whoami', 'help')..."
             autoFocus
           />

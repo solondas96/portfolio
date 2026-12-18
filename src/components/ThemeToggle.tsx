@@ -20,8 +20,8 @@ export default function ThemeToggle({ className = '', showLabel = false }: Theme
       title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       className={`group relative flex items-center justify-center border transition-colors ${
         showLabel
-          ? 'w-full justify-between px-3 py-2 text-sm font-medium border-black/20 dark:border-white/20 hover:border-[#e34f3c]'
-          : 'h-8 w-8 border-black/20 dark:border-white/20 text-[#151514] dark:text-[#f4f0e8] hover:bg-[#e34f3c] hover:border-[#e34f3c] hover:text-white'
+          ? 'w-full justify-between px-3 py-2 text-sm font-medium border-black/20 dark:border-white/20 hover:border-[var(--accent)]'
+          : 'h-8 w-8 border-black/20 dark:border-white/20 text-[#151514] dark:text-[#f4f0e8] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white'
       } ${className}`}
     >
       {showLabel ? (
@@ -33,7 +33,7 @@ export default function ThemeToggle({ className = '', showLabel = false }: Theme
             <span className="text-xs font-semibold capitalize text-[#151514] dark:text-[#f4f0e8]">
               {theme} mode
             </span>
-            <div className="flex h-7 w-7 items-center justify-center border border-black/20 dark:border-white/20 bg-black/5 dark:bg-white/5 text-[#151514] dark:text-[#f4f0e8] group-hover:bg-[#e34f3c] group-hover:text-white transition-colors">
+            <div className="flex h-7 w-7 items-center justify-center border border-black/20 dark:border-white/20 bg-black/5 dark:bg-white/5 text-[#151514] dark:text-[#f4f0e8] group-hover:bg-[var(--accent)] group-hover:text-white transition-colors">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={theme}

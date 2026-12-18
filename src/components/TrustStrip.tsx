@@ -27,15 +27,15 @@ export default function TrustStrip({ companies }: { companies: string[] }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.4, delay: i * 0.08 }}
-              className="flex flex-col justify-between gap-5 border-b border-black/20 dark:border-white/20 py-6 text-left sm:border-r sm:px-6 sm:first:pl-0 sm:last:border-r-0 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors"
+              className="flex min-w-0 flex-col gap-3 border-b border-black/20 dark:border-white/20 py-6 text-left odd:pr-3 even:pl-3 sm:border-r sm:px-6 sm:first:pl-0 sm:last:border-r-0 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors"
             >
               {/* Actual Official Logo */}
               <div className="flex h-10 items-center" role="img" aria-label={company} title={company}>
                 <CompanyLogo company={company} className="h-8 max-w-[140px]" />
               </div>
 
-              <div>
-                <span className="text-xs font-mono text-[#6c6b64] dark:text-[#78766e]">
+              <div className="min-w-0">
+                <span className="block text-[11px] font-mono leading-snug text-[#6c6b64] dark:text-[#78766e] sm:text-xs">
                   {ROLE_SUBTITLES[company] || 'Data Platform Engineering'}
                 </span>
               </div>

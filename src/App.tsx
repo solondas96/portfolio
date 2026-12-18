@@ -25,7 +25,6 @@ function PortfolioContent() {
   const [activeSection, setActiveSection] = useState('hero');
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
-  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
   const [resumeMounted, setResumeMounted] = useState(false);
   const [paletteMounted, setPaletteMounted] = useState(false);
 
@@ -124,10 +123,7 @@ function PortfolioContent() {
 
         {!!resumeData.experience?.length && (
           <div id="experience">
-            <Experience
-              data={resumeData.experience}
-              selectedSkill={selectedSkill}
-            />
+            <Experience data={resumeData.experience} />
             {!!(resumeData as any).leadership?.length && (
               <Leadership data={(resumeData as any).leadership} />
             )}
@@ -147,11 +143,7 @@ function PortfolioContent() {
 
         {!!resumeData.skills?.length && (
           <div id="skills">
-            <Skills
-              data={resumeData.skills}
-              selectedSkill={selectedSkill}
-              onSelectSkill={(skill) => setSelectedSkill(skill)}
-            />
+            <Skills data={resumeData.skills} />
           </div>
         )}
 
@@ -173,7 +165,9 @@ function PortfolioContent() {
         )}
 
         {/* Photography: no nav entry, sits just before Contact */}
-        <Photography />
+        <div id="photography">
+          <Photography />
+        </div>
 
         <div id="contact">
           <ClosingCTA

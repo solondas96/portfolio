@@ -53,7 +53,7 @@ export default function TopNav({
     <>
       {/* Scroll Progress Bar */}
       <div
-        className="fixed top-0 left-0 right-0 h-[2px] bg-[#e34f3c] z-[60] origin-left pointer-events-none transition-transform duration-75"
+        className="fixed top-0 left-0 right-0 h-[2px] bg-[var(--text-primary)] z-[60] origin-left pointer-events-none transition-transform duration-75"
         style={{ transform: `scaleX(${scrollProgress / 100})` }}
       />
 
@@ -71,7 +71,7 @@ export default function TopNav({
           }`}
         >
           <a href="#hero" className="flex items-center gap-2 text-sm font-bold tracking-tight text-[#151514] dark:text-[#f4f0e8]">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center bg-[#e34f3c] text-xs font-bold text-white">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center bg-[#151514] dark:bg-[#f4f0e8] text-xs font-bold text-white dark:text-[#151514]">
               {firstName.charAt(0)}
             </span>
             <span>{name}</span>
@@ -84,7 +84,7 @@ export default function TopNav({
                 onClick={onOpenCommandPalette}
                 aria-label="Open command palette"
                 title="Open Command Palette (⌘K)"
-                className="hidden sm:inline-flex items-center gap-2 border border-black/20 dark:border-white/20 px-2.5 py-1.5 text-xs text-[#6c6b64] dark:text-[#78766e] hover:border-[#e34f3c] hover:text-[#e34f3c] transition-colors"
+                className="hidden sm:inline-flex items-center gap-2 border border-black/20 dark:border-white/20 px-2.5 py-1.5 text-xs text-[#6c6b64] dark:text-[#78766e] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
               >
                 <Search className="h-3.5 w-3.5" />
                 <span className="font-mono text-[10px]">⌘K</span>
@@ -95,9 +95,9 @@ export default function TopNav({
             {onOpenResume && (
               <button
                 onClick={onOpenResume}
-                className="hidden md:inline-flex items-center gap-1.5 border border-black/20 dark:border-white/20 px-3 py-1.5 text-xs font-semibold text-[#151514] dark:text-[#f4f0e8] hover:border-[#e34f3c] hover:text-[#e34f3c] transition-colors"
+                className="hidden md:inline-flex items-center gap-1.5 border border-black/20 dark:border-white/20 px-3 py-1.5 text-xs font-semibold text-[#151514] dark:text-[#f4f0e8] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
               >
-                <FileText className="h-3.5 w-3.5 text-[#e34f3c]" />
+                <FileText className="h-3.5 w-3.5 text-[var(--text-muted)]" />
                 <span>CV</span>
               </button>
             )}
@@ -111,7 +111,7 @@ export default function TopNav({
             onClick={() => trackEvent('email_click')}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden bg-[#151514] dark:bg-[#f4f0e8] px-4 py-2 text-xs font-semibold text-white dark:text-[#141413] transition-colors hover:bg-[#e34f3c] dark:hover:bg-[#e34f3c] dark:hover:text-white sm:inline-flex"
+              className="hidden bg-[#151514] dark:bg-[#f4f0e8] px-4 py-2 text-xs font-semibold text-white dark:text-[#141413] transition-colors hover:bg-[var(--accent)] dark:hover:bg-[var(--accent)] dark:hover:text-white sm:inline-flex"
             >
               Email me
             </a>
@@ -120,7 +120,7 @@ export default function TopNav({
             <button
               onClick={() => setDrawerOpen(true)}
               aria-label="Open navigation menu"
-              className="flex h-8 w-8 items-center justify-center border border-black/20 dark:border-white/20 text-[#151514] dark:text-[#f4f0e8] transition-colors hover:bg-[#e34f3c] hover:border-[#e34f3c] hover:text-white"
+              className="flex h-8 w-8 items-center justify-center border border-black/20 dark:border-white/20 text-[#151514] dark:text-[#f4f0e8] transition-colors hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white"
             >
               <Menu className="h-4 w-4" />
             </button>
@@ -154,7 +154,7 @@ export default function TopNav({
                 <button
                   onClick={() => setDrawerOpen(false)}
                   aria-label="Close navigation menu"
-                  className="flex h-8 w-8 items-center justify-center border border-black/20 dark:border-white/20 text-[#151514] dark:text-[#f4f0e8] transition-colors hover:bg-[#e34f3c] hover:border-[#e34f3c] hover:text-white"
+                  className="flex h-8 w-8 items-center justify-center border border-black/20 dark:border-white/20 text-[#151514] dark:text-[#f4f0e8] transition-colors hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -168,10 +168,10 @@ export default function TopNav({
                       setDrawerOpen(false);
                       onOpenCommandPalette();
                     }}
-                    className="flex w-full items-center justify-between border border-black/20 dark:border-white/20 px-3 py-2 text-xs font-semibold text-[#151514] dark:text-[#f4f0e8] hover:border-[#e34f3c]"
+                    className="flex w-full items-center justify-between border border-black/20 dark:border-white/20 px-3 py-2 text-xs font-semibold text-[#151514] dark:text-[#f4f0e8] hover:border-[var(--accent)]"
                   >
                     <span className="flex items-center gap-2">
-                      <Search className="h-3.5 w-3.5 text-[#e34f3c]" />
+                      <Search className="h-3.5 w-3.5 text-[var(--text-muted)]" />
                       <span>Command Bar</span>
                     </span>
                     <span className="font-mono text-[10px]">⌘K</span>
@@ -184,13 +184,13 @@ export default function TopNav({
                       setDrawerOpen(false);
                       onOpenResume();
                     }}
-                    className="flex w-full items-center justify-between border border-black/20 dark:border-white/20 px-3 py-2 text-xs font-semibold text-[#151514] dark:text-[#f4f0e8] hover:border-[#e34f3c]"
+                    className="flex w-full items-center justify-between border border-black/20 dark:border-white/20 px-3 py-2 text-xs font-semibold text-[#151514] dark:text-[#f4f0e8] hover:border-[var(--accent)]"
                   >
                     <span className="flex items-center gap-2">
-                      <FileText className="h-3.5 w-3.5 text-[#e34f3c]" />
+                      <FileText className="h-3.5 w-3.5 text-[var(--text-muted)]" />
                       <span>Resume / CV (PDF)</span>
                     </span>
-                    <span className="text-[10px] font-mono text-[#e34f3c]">VIEW</span>
+                    <span className="text-[10px] font-mono text-[var(--text-muted)]">VIEW</span>
                   </button>
                 )}
               </div>
@@ -204,8 +204,8 @@ export default function TopNav({
                     onClick={() => setDrawerOpen(false)}
                     className={`border-b border-black/10 dark:border-white/10 px-0 py-2.5 text-sm font-medium transition-colors ${
                       activeSection === section.id
-                        ? 'text-[#e34f3c]'
-                        : 'text-[#151514] dark:text-[#f4f0e8] hover:text-[#e34f3c]'
+                        ? 'text-[var(--text-primary)] font-semibold'
+                        : 'text-[#151514] dark:text-[#f4f0e8] hover:text-[var(--accent)]'
                     }`}
                   >
                     {section.label}
@@ -227,7 +227,7 @@ export default function TopNav({
                   trackEvent('email_click');
                   setDrawerOpen(false);
                 }}
-                className="mt-auto bg-[#151514] dark:bg-[#f4f0e8] px-4 py-3 text-center text-sm font-semibold text-white dark:text-[#141413] transition-colors hover:bg-[#e34f3c] dark:hover:bg-[#e34f3c] dark:hover:text-white"
+                className="mt-auto bg-[#151514] dark:bg-[#f4f0e8] px-4 py-3 text-center text-sm font-semibold text-white dark:text-[#141413] transition-colors hover:bg-[var(--accent)] dark:hover:bg-[var(--accent)] dark:hover:text-white"
               >
                 Email me
               </a>

@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MessageSquareQuote, ChevronDown, Sparkles } from 'lucide-react';
+import SectionHeader from './SectionHeader';
 
 interface Testimonial {
   name: string;
@@ -50,31 +51,16 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
   if (!data || data.length === 0) return null;
 
   return (
-    <section id="testimonials" className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-12">
+    <section className="portfolio-section px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
-          className="grid gap-5 border-t border-black/20 dark:border-white/20 pt-5 lg:grid-cols-[1fr_2fr]"
-        >
-          <div className="flex flex-col gap-2">
-            <p className="section-kicker">Endorsements</p>
-            <span className="font-mono text-xs text-[#6c6b64] dark:text-[#78766e]">
-              13 Recommendations from Leaders
-            </span>
-          </div>
-          <div>
-            <h2 className="section-title text-[#151514] dark:text-[#f4f0e8]">
-              Trusted in the work.
-            </h2>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#4d4c47] dark:text-[#b5b2a8] sm:text-lg">
-              What engineering managers, principal architects, and product partners have to say about working alongside me on enterprise AI and data platforms.
-            </p>
-          </div>
-        </motion.div>
+        <SectionHeader
+          variant="minor"
+          kicker="Endorsements"
+          meta="13 Recommendations from Leaders"
+          title="Recommendations"
+          description="What engineering managers, principal architects, and product partners have to say about working alongside me on enterprise AI and data platforms."
+        />
 
         {/* Persona Filter Tabs */}
         <div className="flex flex-wrap items-center gap-2 border-b border-black/15 dark:border-white/15 pb-4">
@@ -93,14 +79,14 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
                 }}
                 className={`inline-flex items-center gap-2 border px-3 py-1.5 text-xs font-semibold transition-all ${
                   activeTab === cat.id
-                    ? 'border-[#c93c2a] bg-[#c93c2a] text-white'
-                    : 'border-black/20 dark:border-white/20 text-[#151514] dark:text-[#f4f0e8] hover:border-[#e34f3c]'
+                    ? 'border-[#151514] bg-[#151514] text-white dark:border-[#f4f0e8] dark:bg-[#f4f0e8] dark:text-[#151514]'
+                    : 'border-black/20 dark:border-white/20 text-[#151514] dark:text-[#f4f0e8] hover:border-[var(--accent)]'
                 }`}
               >
                 <span>{cat.label}</span>
                 <span
                   className={`font-mono text-[10px] ${
-                    activeTab === cat.id ? 'text-white' : 'text-[#6c6b64] dark:text-[#78766e]'
+                    activeTab === cat.id ? 'text-white dark:text-[#151514]' : 'text-[#6c6b64] dark:text-[#78766e]'
                   }`}
                 >
                   ({count})
@@ -111,17 +97,17 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
         </div>
 
         {/* Grid Cards */}
-        <div className="grid grid-cols-1 border-t border-black/20 dark:border-white/20 md:grid-cols-2">
+        <div className="grid grid-cols-1 border-t border-black/20 dark:border-white/20 md:auto-rows-fr md:grid-cols-2">
           {displayedData.map((testimonial, index) => (
             <motion.div
               key={`${activeTab}-${index}`}
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4, delay: (index % 4) * 0.08 }}
-              className="group flex min-h-80 flex-col justify-between gap-6 border-b border-black/20 dark:border-white/20 py-7 md:px-7 md:odd:border-r md:first:pl-0 hover:bg-black/[0.015] dark:hover:bg-white/[0.015] transition-colors"
+              className="group flex h-full min-h-80 flex-col justify-between gap-6 border-b border-black/20 dark:border-white/20 py-6 md:px-7 md:odd:border-r md:first:pl-0 hover:bg-black/[0.015] dark:hover:bg-white/[0.015] transition-colors"
             >
               <div>
-                <MessageSquareQuote className="mb-5 h-7 w-7 text-[#e34f3c]" />
+                <MessageSquareQuote className="mb-5 h-7 w-7 text-[var(--text-muted)]" />
                 <p className="text-base leading-relaxed text-[#4d4c47] dark:text-[#b5b2a8] whitespace-pre-line">
                   "{openCards[testimonial.name] || !testimonial.excerpt ? testimonial.text : testimonial.excerpt}"
                 </p>
@@ -132,7 +118,7 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
                       setOpenCards((prev) => ({ ...prev, [testimonial.name]: !prev[testimonial.name] }))
                     }
                     aria-expanded={!!openCards[testimonial.name]}
-                    className="mt-3 font-mono text-xs font-semibold text-[#e34f3c] hover:underline"
+                    className="mt-3 font-mono text-xs font-semibold text-[var(--text-muted)] hover:underline"
                   >
                     {openCards[testimonial.name] ? 'Show less' : 'Read full'}
                   </button>
@@ -142,12 +128,9 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
               <div className="mt-6 flex flex-col gap-1 border-t border-black/15 dark:border-white/15 pt-5">
                 <h3 className="font-bold text-[#151514] dark:text-[#f4f0e8] flex items-center justify-between">
                   <span>{testimonial.name}</span>
-                  <span className="font-mono text-[10px] uppercase text-[#e34f3c] tracking-wider">
-                    Verified
-                  </span>
                 </h3>
                 <p
-                  className="text-xs font-medium text-[#e34f3c] line-clamp-2"
+                  className="min-h-8 text-xs font-medium text-[var(--text-muted)] line-clamp-2"
                   title={testimonial.title}
                 >
                   {testimonial.title}
@@ -165,7 +148,7 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
           <div className="flex justify-center pt-2">
             <button
               onClick={() => setExpanded(!expanded)}
-              className="group inline-flex items-center gap-2 border border-black/30 dark:border-white/30 px-6 py-3 text-xs font-semibold text-[#151514] dark:text-[#f4f0e8] hover:bg-[#e34f3c] hover:border-[#e34f3c] hover:text-white transition-all"
+              className="group inline-flex items-center gap-2 border border-black/30 dark:border-white/30 px-6 py-3 text-xs font-semibold text-[#151514] dark:text-[#f4f0e8] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white transition-all"
             >
               <span>
                 {expanded
@@ -184,7 +167,7 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
             href={LINKEDIN_RECOMMENDATIONS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-[#151514] dark:text-[#f4f0e8] hover:text-[#e34f3c] transition-colors"
+            className="inline-flex items-center gap-2 border border-black/30 dark:border-white/30 px-6 py-3 text-xs font-semibold text-[#151514] dark:text-[#f4f0e8] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
           >
             See all recommendations on LinkedIn
           </a>

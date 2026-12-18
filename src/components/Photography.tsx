@@ -16,7 +16,7 @@ export default function Photography() {
 
   if (PHOTOS.length === 0) {
     return (
-      <section id="photography" className="portfolio-section px-5 py-10 sm:px-8 lg:px-12">
+      <section className="portfolio-section portfolio-section--minor px-5 sm:px-8 lg:px-12">
         <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 border-y border-black/20 dark:border-white/20 py-5">
           <p className="section-kicker">Off the clock: photography</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs">
@@ -26,7 +26,7 @@ export default function Photography() {
                 href={account.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[#151514] dark:text-[#f4f0e8] hover:text-[#e34f3c] transition-colors"
+                className="inline-flex items-center gap-1.5 text-[#151514] dark:text-[#f4f0e8] hover:text-[var(--accent)] transition-colors"
               >
                 <Instagram className="h-3.5 w-3.5" />
                 <span>{account.label}</span>
@@ -41,7 +41,7 @@ export default function Photography() {
   }
 
   return (
-    <section id="photography" className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+    <section className="portfolio-section px-5 sm:px-8 lg:px-12">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -62,7 +62,7 @@ export default function Photography() {
               key={photo.src}
               type="button"
               onClick={() => setOpenIndex(index)}
-              className="group mb-4 block w-full break-inside-avoid overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e34f3c]"
+              className="group mb-4 block w-full break-inside-avoid overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--text-muted)]"
               aria-label={`Enlarge: ${photo.alt}`}
             >
               <img
@@ -83,7 +83,7 @@ export default function Photography() {
               href={account.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[#151514] dark:text-[#f4f0e8] hover:text-[#e34f3c] transition-colors"
+              className="inline-flex items-center gap-1.5 text-[#151514] dark:text-[#f4f0e8] hover:text-[var(--accent)] transition-colors"
             >
               <Instagram className="h-3.5 w-3.5" />
               <span>{account.handle}</span>

@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, BookOpen, ChevronDown, Sparkles } from 'lucide-react';
 import { ARTICLES, Article } from '../data/articles';
+import SectionHeader from './SectionHeader';
 
 const CATEGORIES = [
   'All',
@@ -45,37 +46,16 @@ export default function Writing() {
   const visibleArticles = showAll ? filteredArticles : filteredArticles.slice(0, 5);
 
   return (
-    <section id="writing" className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10">
+    <section className="portfolio-section px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
-          className="grid gap-6 border-t border-black/20 dark:border-white/20 pt-5 lg:grid-cols-[1fr_2fr]"
-        >
-          <div className="flex flex-col gap-2">
-            <p className="section-kicker">Publications & Insights</p>
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-xs text-[#e34f3c] font-semibold">
-                Towards Data Engineering
-              </span>
-              <span className="text-xs font-mono text-[#6c6b64] dark:text-[#78766e]">
-                · Medium (@solondas96)
-              </span>
-            </div>
-          </div>
-
-          <div>
-            <h2 className="section-title text-[#151514] dark:text-[#f4f0e8]">
-              Deconstructing architectures in public.
-            </h2>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#4d4c47] dark:text-[#b5b2a8] sm:text-lg">
-              Published technical deep-dives on AI Operating Systems, production Agentic workflows, Palantir Foundry, Multimodal VLMs, and distributed Apache Spark optimization.
-            </p>
-          </div>
-        </motion.div>
+        <SectionHeader
+          variant="minor"
+          kicker="Publications & Insights"
+          meta={<>Towards Data Engineering · Medium (@solondas96)</>}
+          title="Writing"
+          description="Published technical deep-dives on AI Operating Systems, production Agentic workflows, Palantir Foundry, Multimodal VLMs, and distributed Apache Spark optimization."
+        />
 
         {/* Filter Pills */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-y border-black/20 dark:border-white/20 py-4">
@@ -119,12 +99,12 @@ export default function Writing() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 15 }}
                 transition={{ duration: 0.3, delay: index * 0.05 }}
-                className="group grid grid-cols-1 gap-4 border-b border-black/20 dark:border-white/20 py-7 md:grid-cols-[140px_1fr_130px] md:items-baseline md:gap-8 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors px-2"
+                className="group grid grid-cols-1 gap-4 border-b border-black/20 dark:border-white/20 py-5 md:grid-cols-[140px_1fr_130px] md:items-baseline md:gap-8 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors px-2"
               >
                 {/* Index & Category Tag */}
                 <div className="flex flex-wrap items-center gap-2 md:flex-col md:items-start md:gap-1.5">
                   <div className="flex items-center gap-2 font-mono text-xs text-[#6c6b64] dark:text-[#a8a69e]">
-                    <span className="font-semibold text-[#e34f3c]">
+                    <span className="font-semibold text-[var(--text-muted)]">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <span>·</span>
@@ -137,7 +117,7 @@ export default function Writing() {
 
                 {/* Article Content */}
                 <div className="flex flex-col gap-2">
-                  <h3 className="text-xl font-medium text-[#151514] dark:text-[#f4f0e8] group-hover:text-[#e34f3c] transition-colors leading-snug">
+                  <h3 className="text-xl font-medium text-[#151514] dark:text-[#f4f0e8] group-hover:text-[var(--accent)] transition-colors leading-snug">
                     {article.title}
                   </h3>
                   <p className="text-sm leading-relaxed text-[#4d4c47] dark:text-[#b5b2a8] max-w-3xl">
@@ -150,7 +130,7 @@ export default function Writing() {
                   <span className="font-mono text-xs text-[#6c6b64] dark:text-[#a8a69e] whitespace-nowrap">
                     {article.readTime}
                   </span>
-                  <div className="flex h-8 w-8 items-center justify-center border border-black/20 dark:border-white/20 text-[#151514] dark:text-[#f4f0e8] group-hover:bg-[#e34f3c] group-hover:border-[#e34f3c] group-hover:text-white transition-colors">
+                  <div className="flex h-8 w-8 items-center justify-center border border-black/20 dark:border-white/20 text-[#151514] dark:text-[#f4f0e8] group-hover:bg-[var(--accent)] group-hover:border-[var(--accent)] group-hover:text-white transition-colors">
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
                 </div>
@@ -164,7 +144,7 @@ export default function Writing() {
           <div className="flex justify-center pt-2">
             <button
               onClick={() => setShowAll(!showAll)}
-              className="inline-flex items-center gap-2 rounded border border-black/25 dark:border-white/25 px-5 py-2.5 font-mono text-xs font-semibold text-[#151514] dark:text-[#f4f0e8] hover:border-[#e34f3c] hover:text-[#e34f3c] transition-colors"
+              className="inline-flex items-center gap-2 rounded border border-black/25 dark:border-white/25 px-5 py-2.5 font-mono text-xs font-semibold text-[#151514] dark:text-[#f4f0e8] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
             >
               <span>{showAll ? 'Show Fewer Publications' : `View All ${filteredArticles.length} Publications`}</span>
               <ChevronDown
@@ -185,7 +165,7 @@ export default function Writing() {
             href="https://medium.com/@solondas96"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 border border-black/30 dark:border-white/30 px-4 py-2 font-mono text-xs font-semibold text-[#151514] dark:text-[#f4f0e8] hover:border-[#e34f3c] hover:text-[#e34f3c] transition-colors"
+            className="group inline-flex items-center gap-2 border border-black/30 dark:border-white/30 px-4 py-2 font-mono text-xs font-semibold text-[#151514] dark:text-[#f4f0e8] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
           >
             <BookOpen className="h-3.5 w-3.5" />
             <span>Follow on Medium (@solondas96)</span>

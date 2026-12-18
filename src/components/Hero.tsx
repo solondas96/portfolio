@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowDown, ArrowUpRight, Mail, FileText, Clock } from 'lucide-react';
-import DataFlowCanvas from './DataFlowCanvas';
+import { ArrowUpRight, Mail, FileText, Linkedin, Github, BookOpen, Camera, Aperture, type LucideIcon } from 'lucide-react';
 import ImpactStrip, { ImpactItem } from './ImpactStrip';
 import { trackEvent } from '../lib/analytics';
 
@@ -9,6 +8,17 @@ export interface Availability {
   open: boolean;
   roles: string;
   location: string;
+}
+
+// Icon for each external link, matched on its name. Unknown links get a generic arrow.
+function linkIcon(name: string): LucideIcon {
+  const n = name.toLowerCase();
+  if (n.includes('linkedin')) return Linkedin;
+  if (n.includes('github')) return Github;
+  if (n.includes('datum')) return BookOpen;
+  if (n.includes('afterlight')) return Aperture;
+  if (n.includes('frame')) return Camera;
+  return ArrowUpRight;
 }
 
 export default function Hero({
@@ -22,7 +32,7 @@ export default function Hero({
   availability?: Availability;
   onOpenResume?: () => void;
 }) {
-  const [localTime, setLocalTime] = useState('');
+  const [summaryOpen, setSummaryOpen] = useState(false);
   const reduceMotion = useReducedMotion();
 
   // One short fade-up on load (under 400ms). Skipped when reduced motion is on.
@@ -34,129 +44,100 @@ export default function Hero({
         transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
       };
 
-  // Live Bengaluru Time (IST - UTC+5:30)
-  useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      const options: Intl.DateTimeFormatOptions = {
-        timeZone: 'Asia/Kolkata',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false,
-      };
-      setLocalTime(new Intl.DateTimeFormat('en-GB', options).format(now));
-    };
-
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-
   return (
-    <section className="portfolio-hero relative flex min-h-screen flex-col justify-end px-5 pb-10 pt-28 sm:px-8 lg:px-12 overflow-hidden">
-      {/* Background Interactive Data Flow Canvas */}
-      <DataFlowCanvas />
-
-      <div className="relative z-10 flex w-full max-w-[1440px] flex-col gap-8">
-        <motion.div
-          {...entrance}
-          className="flex max-w-6xl flex-col gap-5"
-        >
-          {/* Status and Location Badges */}
-          <div className="flex flex-wrap items-center gap-3">
-            {availability?.open && (
-              <motion.div
-                animate={{ y: [0, -2, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                className="inline-flex w-fit items-center gap-2 border border-[#e34f3c]/40 px-3 py-1.5 text-xs font-mono font-medium text-[#a52f21] dark:text-[#ff705e]"
-              >
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#e34f3c] opacity-75"></span>
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#e34f3c]"></span>
-                </span>
-                <span>Available for {availability.roles}</span>
-              </motion.div>
-            )}
-
-            {localTime && (
-              <div className="hidden sm:inline-flex items-center gap-2 border border-black/15 dark:border-white/15 px-3 py-1.5 text-xs font-mono text-[#6c6b64] dark:text-[#78766e]">
-                <Clock className="h-3 w-3 text-[#e34f3c]" />
-                <span>Bengaluru · {localTime} IST [UTC+5:30]</span>
-              </div>
-            )}
-          </div>
+    <section className="portfolio-hero relative flex flex-col justify-end px-5 pb-8 pt-24 sm:px-8 lg:px-12 overflow-hidden">
+      <div className="relative z-10 flex w-full min-w-0 max-w-4xl flex-col gap-8">
+        <motion.div {...entrance} className="flex flex-col gap-5">
+          {availability?.open && (
+            <motion.div
+              animate={{ y: [0, -2, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+              className="inline-flex w-fit max-w-full items-center gap-2 border border-black/20 dark:border-white/20 px-3 py-1.5 text-xs font-mono font-medium text-[var(--text-primary)]"
+            >
+              <span className="relative flex h-2 w-2 shrink-0">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-75"></span>
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent)]"></span>
+              </span>
+              <span>Available for {availability.roles}</span>
+            </motion.div>
+          )}
 
           <h1 className="portfolio-hero-title font-[family-name:var(--font-display)] text-[#151514] dark:text-[#f4f0e8]">
             <span className="block">{data.name}</span>
-            <span className="block text-[#e34f3c]">
+            <span className="block text-[var(--accent)]">
               {data.title.includes(' | ') ? data.title.split(' | ')[0] : data.title}
             </span>
-            <span className="mt-4 block max-w-3xl text-lg font-medium leading-snug tracking-normal text-[#4d4c47] dark:text-[#b5b2a8] sm:text-xl lg:text-2xl">
+            <span className="mt-4 block max-w-3xl text-base font-medium leading-snug tracking-normal text-[#4d4c47] dark:text-[#b5b2a8] sm:text-lg lg:text-xl">
               {data.title.includes(' | ') ? data.title.split(' | ')[1] : ''}
             </span>
           </h1>
         </motion.div>
 
-        <motion.p
-          {...entrance}
-          className="max-w-3xl border-t border-black/20 dark:border-white/20 pt-5 text-base leading-relaxed text-[#4d4c47] dark:text-[#b5b2a8] sm:text-lg"
-        >
-          {data.summary}
-        </motion.p>
-
-        <ImpactStrip items={achievements} />
-
-        <motion.div
-          {...entrance}
-          className="flex flex-wrap items-center gap-3 pt-2"
-        >
-          {/* Primary View Experience */}
-          <motion.a
-            href="#experience"
-            className="group inline-flex items-center justify-center gap-2 bg-[#151514] dark:bg-[#f4f0e8] px-5 py-3 text-sm font-semibold text-white dark:text-[#141413] transition-colors hover:bg-[#e34f3c] dark:hover:bg-[#e34f3c] dark:hover:text-white"
-          >
-            <span>View Experience</span>
-            <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-1" />
-          </motion.a>
-
-          {/* Quick Resume View */}
-          {onOpenResume && (
-            <motion.button
-              onClick={onOpenResume}
-              className="group inline-flex items-center justify-center gap-2 bg-[#e34f3c] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#151514] dark:hover:bg-white dark:hover:text-[#141413]"
+        <motion.div {...entrance} className="flex flex-col gap-6">
+          <div className="flex w-full max-w-2xl flex-col gap-3 border-t border-black/20 dark:border-white/20 pt-5">
+            <p
+              className={`max-w-2xl text-base leading-relaxed text-[#4d4c47] dark:text-[#b5b2a8] sm:text-lg ${
+                summaryOpen ? '' : 'line-clamp-3 sm:line-clamp-none'
+              }`}
             >
-              <FileText className="h-4 w-4" />
-              <span>Resume / CV</span>
-            </motion.button>
-          )}
+              {data.summary}
+            </p>
+            <button
+              type="button"
+              onClick={() => setSummaryOpen((v) => !v)}
+              aria-expanded={summaryOpen}
+              className="w-fit font-mono text-xs font-semibold text-[var(--text-primary)] underline underline-offset-4 sm:hidden"
+            >
+              {summaryOpen ? 'Less' : 'More'}
+            </button>
+          </div>
 
-          {/* Email */}
-          <motion.a
-            href="https://mail.google.com/mail/?view=cm&fs=1&to=solondas96@gmail.com"
-            onClick={() => trackEvent('email_click')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center justify-center gap-2 border border-black/30 dark:border-white/30 px-5 py-3 text-sm font-semibold text-[#151514] dark:text-[#f4f0e8] transition-colors hover:border-[#e34f3c] hover:text-[#e34f3c]"
-          >
-            <span>Email</span>
-            <Mail className="h-4 w-4 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
-          </motion.a>
+          <ImpactStrip items={achievements} />
 
-          {/* External Links */}
-          {data.links?.map((link: any, index: number) => (
-            <motion.a
-              key={index}
-              href={link.url}
+          <div className="flex flex-wrap items-center gap-3">
+            {onOpenResume && (
+              <button
+                onClick={onOpenResume}
+                className="group inline-flex items-center justify-center gap-2 bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[#151514] transition-colors hover:bg-[#151514] hover:text-white dark:hover:bg-white dark:hover:text-[#141413]"
+              >
+                <FileText className="h-4 w-4" aria-hidden="true" />
+                <span>Resume / CV</span>
+              </button>
+            )}
+
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=solondas96@gmail.com"
+              onClick={() => trackEvent('email_click')}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center gap-2 border border-black/30 dark:border-white/30 px-5 py-3 text-sm font-semibold text-[#151514] dark:text-[#f4f0e8] transition-colors hover:border-[#e34f3c] hover:text-[#e34f3c]"
+              className="group inline-flex items-center justify-center gap-2 border border-black/30 dark:border-white/30 px-5 py-3 text-sm font-semibold text-[#151514] dark:text-[#f4f0e8] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
-              <span>{link.name}</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
-            </motion.a>
-          ))}
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              <span>Email me</span>
+            </a>
+          </div>
+
+          {data.links?.length > 0 && (
+            <ul className="m-0 flex list-none flex-wrap items-center gap-2 p-0">
+              {data.links.map((link: { name: string; url: string }) => {
+                const Icon = linkIcon(link.name);
+                return (
+                  <li key={link.name}>
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={link.name}
+                      title={link.name}
+                      className="inline-flex h-10 w-10 items-center justify-center border border-black/20 text-[#151514] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] dark:border-white/20 dark:text-[#f4f0e8]"
+                    >
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </motion.div>
       </div>
     </section>

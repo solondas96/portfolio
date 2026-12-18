@@ -92,7 +92,7 @@ export default function ProjectSandboxModal({ project, onClose }: ProjectSandbox
                 <button
                   onClick={onClose}
                   aria-label="Close sandbox"
-                  className="h-3 w-3 rounded-full bg-[#e34f3c] hover:opacity-80 transition-opacity"
+                  className="h-3 w-3 rounded-full bg-[var(--text-muted)] hover:opacity-80 transition-opacity"
                   title="Close"
                 />
                 <button
@@ -112,7 +112,7 @@ export default function ProjectSandboxModal({ project, onClose }: ProjectSandbox
               <div className="h-4 w-px bg-black/20 dark:bg-white/20" />
 
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs uppercase tracking-wider text-[#e34f3c] font-semibold">
+                <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)] font-semibold">
                   LIVE SANDBOX
                 </span>
                 <span id={titleId} className="text-sm font-semibold text-[#151514] dark:text-[#f4f0e8] truncate max-w-[180px] sm:max-w-xs">
@@ -171,7 +171,7 @@ export default function ProjectSandboxModal({ project, onClose }: ProjectSandbox
                   href={targetUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-8 w-8 items-center justify-center rounded border border-black/20 dark:border-white/20 text-[#6c6b64] dark:text-[#a8a69e] hover:text-[#e34f3c] hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+                  className="flex h-8 w-8 items-center justify-center rounded border border-black/20 dark:border-white/20 text-[#6c6b64] dark:text-[#a8a69e] hover:text-[var(--accent)] hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
                   title="Open in new window"
                   aria-label="Open sandbox in new window"
                 >
@@ -181,7 +181,7 @@ export default function ProjectSandboxModal({ project, onClose }: ProjectSandbox
 
               <button
                 onClick={onClose}
-                className="flex h-8 w-8 items-center justify-center rounded border border-black/20 dark:border-white/20 text-[#151514] dark:text-[#f4f0e8] hover:bg-[#e34f3c] hover:text-white transition-colors"
+                className="flex h-8 w-8 items-center justify-center rounded border border-black/20 dark:border-white/20 text-[#151514] dark:text-[#f4f0e8] hover:bg-[var(--accent)] hover:text-white transition-colors"
                 title="Close (Esc)"
                 aria-label="Close sandbox"
               >
@@ -194,7 +194,7 @@ export default function ProjectSandboxModal({ project, onClose }: ProjectSandbox
           <div className="relative flex flex-1 items-center justify-center overflow-auto bg-[#ded9cf] dark:bg-[#0c0c0b] p-2 sm:p-4">
             {isLoading && (
               <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#f4f0e8]/80 dark:bg-[#151514]/80 backdrop-blur-sm">
-                <Loader2 className="h-7 w-7 animate-spin text-[#e34f3c]" />
+                <Loader2 className="h-7 w-7 animate-spin text-[var(--text-muted)]" />
                 <p className="font-mono text-xs text-[#6c6b64] dark:text-[#a8a69e]">
                   Launching live interactive sandbox for {project.title}...
                 </p>
@@ -220,7 +220,7 @@ export default function ProjectSandboxModal({ project, onClose }: ProjectSandbox
                 />
               ) : (
                 <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
-                  <Sparkles className="h-10 w-10 text-[#e34f3c]" />
+                  <Sparkles className="h-10 w-10 text-[var(--text-muted)]" />
                   <p className="text-base text-[#4d4c47] dark:text-[#b5b2a8]">
                     Live web view not directly embeddable for this repository.
                   </p>
