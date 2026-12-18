@@ -245,7 +245,7 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex flex-wrap items-center gap-3">
                         {/* Prominent Official Logo */}
-                        <div className="flex h-8 items-center" aria-label={job.company} title={job.company}>
+                        <div className="flex h-8 items-center" role="img" aria-label={job.company} title={job.company}>
                           <CompanyLogo company={job.company} className="h-7 max-w-[140px]" />
                         </div>
 

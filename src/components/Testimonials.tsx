@@ -93,14 +93,14 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
                 }}
                 className={`inline-flex items-center gap-2 border px-3 py-1.5 text-xs font-semibold transition-all ${
                   activeTab === cat.id
-                    ? 'border-[#e34f3c] bg-[#e34f3c] text-white'
+                    ? 'border-[#c93c2a] bg-[#c93c2a] text-white'
                     : 'border-black/20 dark:border-white/20 text-[#151514] dark:text-[#f4f0e8] hover:border-[#e34f3c]'
                 }`}
               >
                 <span>{cat.label}</span>
                 <span
                   className={`font-mono text-[10px] ${
-                    activeTab === cat.id ? 'text-white/80' : 'text-[#6c6b64] dark:text-[#78766e]'
+                    activeTab === cat.id ? 'text-white' : 'text-[#6c6b64] dark:text-[#78766e]'
                   }`}
                 >
                   ({count})
@@ -140,12 +140,12 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
               </div>
 
               <div className="mt-6 flex flex-col gap-1 border-t border-black/15 dark:border-white/15 pt-5">
-                <h4 className="font-bold text-[#151514] dark:text-[#f4f0e8] flex items-center justify-between">
+                <h3 className="font-bold text-[#151514] dark:text-[#f4f0e8] flex items-center justify-between">
                   <span>{testimonial.name}</span>
                   <span className="font-mono text-[10px] uppercase text-[#e34f3c] tracking-wider">
                     Verified
                   </span>
-                </h4>
+                </h3>
                 <p
                   className="text-xs font-medium text-[#e34f3c] line-clamp-2"
                   title={testimonial.title}
