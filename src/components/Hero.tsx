@@ -1,11 +1,21 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { ArrowDown, ArrowUpRight, Mail, Phone, Check, FileText, Clock } from 'lucide-react';
 import DataFlowCanvas from './DataFlowCanvas';
 
 export default function Hero({ data, onOpenResume }: { data: any; onOpenResume?: () => void }) {
   const [copied, setCopied] = useState(false);
   const [localTime, setLocalTime] = useState('');
+  const reduceMotion = useReducedMotion();
+
+  // One short fade-up on load (under 400ms). Skipped when reduced motion is on.
+  const entrance = reduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 12 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
+      };
 
   // Live Bengaluru Time (IST - UTC+5:30)
   useEffect(() => {
@@ -39,9 +49,7 @@ export default function Hero({ data, onOpenResume }: { data: any; onOpenResume?:
 
       <div className="relative z-10 flex w-full max-w-[1440px] flex-col gap-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          {...entrance}
           className="flex max-w-6xl flex-col gap-5"
         >
           {/* Status and Location Badges */}
@@ -78,18 +86,14 @@ export default function Hero({ data, onOpenResume }: { data: any; onOpenResume?:
         </motion.div>
 
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          {...entrance}
           className="max-w-3xl border-t border-black/20 dark:border-white/20 pt-5 text-base leading-relaxed text-[#4d4c47] dark:text-[#b5b2a8] sm:text-lg"
         >
           {data.summary}
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          {...entrance}
           className="flex flex-wrap items-center gap-3 pt-2"
         >
           {/* Primary View Experience */}

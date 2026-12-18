@@ -1,6 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { AnimatePresence } from 'motion/react';
-import SplashScreen from './components/SplashScreen';
 import TopNav from './components/TopNav';
 import TrustStrip from './components/TrustStrip';
 import Hero from './components/Hero';
@@ -23,7 +21,6 @@ import { PROJECTS_DATA } from './data/projects';
 import { ThemeProvider } from './context/ThemeContext';
 
 function PortfolioContent() {
-  const [showSplash, setShowSplash] = useState(true);
   const [activeSection, setActiveSection] = useState('hero');
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
@@ -82,10 +79,6 @@ function PortfolioContent() {
 
   return (
     <div className="portfolio-shell min-h-screen">
-      <AnimatePresence>
-        {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
-      </AnimatePresence>
-
       <TopNav
         sections={availableSections}
         activeSection={activeSection}
