@@ -6,7 +6,7 @@ Personal portfolio for Solon Das, focused on data engineering leadership, GenAI 
 
 - Animated, responsive single-page portfolio built with React and Vite
 - Data-driven content model powered by [src/data/resume.json](src/data/resume.json)
-- Dedicated Projects and Research section with separate Live and Repository actions
+- Projects section with live in-app sandboxes, repository links, and a CLI-style mode
 - Built-in Dark Mode and Light Mode with system preference detection
 
 ## Tech Stack
@@ -60,14 +60,21 @@ npm run preview
 
 ```text
 .
+├── public
+│   ├── photos            # drop Photography images here (see its README)
+│   ├── favicon.svg, apple-touch-icon.png, og-image.png
+│   ├── robots.txt, sitemap.xml
+│   └── logos
 ├── src
-│   ├── components
-│   ├── context
-│   ├── data
-│   │   └── resume.json
+│   ├── components        # one component per section, plus modals
+│   ├── context           # theme
+│   ├── data              # all content (see Content Updates)
+│   ├── hooks             # useFocusTrap
+│   ├── lib               # optional analytics
 │   ├── App.tsx
 │   ├── index.css
 │   └── main.tsx
+├── index.html            # SEO tags, JSON-LD, noscript fallback
 ├── package.json
 ├── tsconfig.json
 └── vite.config.ts
@@ -75,12 +82,24 @@ npm run preview
 
 ## Content Updates
 
-Most portfolio content can be updated in [src/data/resume.json](src/data/resume.json):
+Content is spread across a few files. Edit the file that matches what you want to change:
 
-- Basics (name, headline, summary, links)
-- Experience, achievements, skills, education
-- Projects and Research cards
-- Testimonials and certifications
+| Content | File |
+|---|---|
+| Name, headline, summary, links, `availability` (Hero badge and CTA line) | [src/data/resume.json](src/data/resume.json) `basics` / `availability` |
+| Experience, achievements (`featured` ones show in the Hero), leadership, skills | [src/data/resume.json](src/data/resume.json) |
+| Education, certifications, testimonials (with `excerpt`) | [src/data/resume.json](src/data/resume.json) |
+| Project cards, sandbox and terminal commands | [src/data/projects.ts](src/data/projects.ts) |
+| Architecture case studies | [src/data/caseStudies.ts](src/data/caseStudies.ts) |
+| Medium articles | [src/data/articles.ts](src/data/articles.ts) |
+| Photography grid (`PHOTOS`) and Instagram accounts | [src/data/photos.ts](src/data/photos.ts), with images in [public/photos](public/photos) |
+| Resume PDF | [src/data/resume.pdf](src/data/resume.pdf) |
+
+## SEO and Site URL
+
+The canonical site URL is a placeholder, `https://solondas96.github.io/portfolio/`. Once the final domain is set, change it in three places: the top of [index.html](index.html) (canonical, Open Graph, Twitter and JSON-LD tags), [public/robots.txt](public/robots.txt) and [public/sitemap.xml](public/sitemap.xml).
+
+The Open Graph image is [public/og-image.png](public/og-image.png) (1200×630). Replace the file to change it.
 
 ## Analytics (optional)
 
