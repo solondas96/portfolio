@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowDown, ArrowUpRight, Mail, FileText, Clock } from 'lucide-react';
-import DataFlowCanvas from './DataFlowCanvas';
+import PipelineDiagram from './PipelineDiagram';
 import ImpactStrip, { ImpactItem } from './ImpactStrip';
 import { trackEvent } from '../lib/analytics';
 
@@ -56,10 +56,9 @@ export default function Hero({
 
   return (
     <section className="portfolio-hero relative flex min-h-screen flex-col justify-end px-5 pb-10 pt-28 sm:px-8 lg:px-12 overflow-hidden">
-      {/* Background Interactive Data Flow Canvas */}
-      <DataFlowCanvas />
-
-      <div className="relative z-10 flex w-full min-w-0 max-w-[1440px] flex-col gap-8">
+      <div className="relative z-10 flex w-full min-w-0 max-w-[1440px] flex-col gap-10">
+      <div className="grid min-w-0 gap-10 lg:grid-cols-12 lg:items-center">
+      <div className="flex min-w-0 flex-col gap-8 lg:col-span-7">
         <motion.div
           {...entrance}
           className="flex max-w-6xl flex-col gap-5"
@@ -101,12 +100,10 @@ export default function Hero({
 
         <motion.p
           {...entrance}
-          className="max-w-3xl border-t border-black/20 dark:border-white/20 pt-5 text-base leading-relaxed text-[#4d4c47] dark:text-[#b5b2a8] sm:text-lg"
+          className="max-w-2xl border-t border-black/20 dark:border-white/20 pt-5 text-base leading-relaxed text-[#4d4c47] dark:text-[#b5b2a8] sm:text-lg"
         >
           {data.summary}
         </motion.p>
-
-        <ImpactStrip items={achievements} />
 
         <motion.div
           {...entrance}
@@ -158,6 +155,14 @@ export default function Hero({
             </motion.a>
           ))}
         </motion.div>
+      </div>
+
+      <motion.div {...entrance} className="min-w-0 lg:col-span-5">
+        <PipelineDiagram />
+      </motion.div>
+      </div>
+
+      <ImpactStrip items={achievements} />
       </div>
     </section>
   );
