@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowDown, ArrowUpRight, Mail, FileText, Clock } from 'lucide-react';
-import PipelineDiagram from './PipelineDiagram';
 import ImpactStrip, { ImpactItem } from './ImpactStrip';
 import { trackEvent } from '../lib/analytics';
 
@@ -57,8 +56,7 @@ export default function Hero({
   return (
     <section className="portfolio-hero relative flex min-h-screen flex-col justify-end px-5 pb-8 pt-24 sm:px-8 lg:px-12 overflow-hidden">
       <div className="relative z-10 flex w-full min-w-0 max-w-[1440px] flex-col gap-10">
-      <div className="grid min-w-0 gap-10 lg:grid-cols-12 lg:items-center">
-      <div className="flex min-w-0 flex-col gap-8 lg:col-span-7">
+      <div className="flex min-w-0 flex-col gap-8">
         <motion.div
           {...entrance}
           className="flex max-w-6xl flex-col gap-5"
@@ -155,11 +153,6 @@ export default function Hero({
             </motion.a>
           ))}
         </motion.div>
-      </div>
-
-      <motion.div {...entrance} className="min-w-0 lg:col-span-5">
-        <PipelineDiagram />
-      </motion.div>
       </div>
 
       <ImpactStrip items={achievements} />

@@ -35,9 +35,9 @@ src/data/                # all content (see below)
 public/                  # logos/*.svg, favicon.svg, apple-touch-icon.png, og-image.png, robots.txt, sitemap.xml, photos/
 ```
 
-Section order (set in `App.tsx`): TopNav (with skip link) → Hero (two columns: copy on the left, `PipelineDiagram` on the right; `ImpactStrip` full width below) → TrustStrip → Experience (+ Leadership "How I lead") → CaseStudies → Projects → Skills ("Capabilities", a six-row list) → Writing → Testimonials → Education (+ certifications) → Photography → Contact (`ClosingCTA`, `#contact`) → footer.
+Section order (set in `App.tsx`): TopNav (with skip link) → Hero (copy, then `ImpactStrip`) → TrustStrip → Experience (+ Leadership "How I lead") → CaseStudies → Projects → Skills ("Capabilities", a six-row list) → Writing → Testimonials → Education (+ certifications) → Photography → Contact (`ClosingCTA`, `#contact`) → footer.
 
-Shared pieces: `SectionHeader.tsx` (kicker, title and lead text for every section; `variant="major"` or `"minor"`) and `PipelineDiagram.tsx` (static SVG; its flow dots are skipped under reduced motion).
+Shared pieces: `SectionHeader.tsx` (kicker, title and lead text for every section; `variant="major"` or `"minor"`).
 
 Nav items (`availableSections`): Hero, Experience, Case Studies, Projects, Capabilities, Writing, Testimonials, Education, Contact. Photography has no nav entry on purpose.
 
