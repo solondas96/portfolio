@@ -35,7 +35,9 @@ src/data/                # all content (see below)
 public/                  # logos/*.svg, favicon.svg, apple-touch-icon.png, og-image.png, robots.txt, sitemap.xml, photos/
 ```
 
-Section order (set in `App.tsx`): TopNav (with skip link) → Hero (+ ImpactStrip) → TrustStrip → Experience (+ Leadership "How I lead") → CaseStudies → Projects → Skills ("Capabilities") → Writing → Testimonials → Education (+ certifications) → Photography → ClosingCTA (`#contact`) → footer.
+Section order (set in `App.tsx`): TopNav (with skip link) → Hero (two columns: copy on the left, `PipelineDiagram` on the right; `ImpactStrip` full width below) → TrustStrip → Experience (+ Leadership "How I lead") → CaseStudies → Projects → Skills ("Capabilities", a six-row list) → Writing → Testimonials → Education (+ certifications) → Photography → Contact (`ClosingCTA`, `#contact`) → footer.
+
+Shared pieces: `SectionHeader.tsx` (kicker, title and lead text for every section; `variant="major"` or `"minor"`) and `PipelineDiagram.tsx` (static SVG; its flow dots are skipped under reduced motion).
 
 Nav items (`availableSections`): Hero, Experience, Case Studies, Projects, Capabilities, Writing, Testimonials, Education, Contact. Photography has no nav entry on purpose.
 
@@ -96,10 +98,13 @@ Off unless `VITE_ANALYTICS_DOMAIN` and `VITE_ANALYTICS_SRC` are set at build tim
 - Don't change Swiss Re wording, metrics or project names unless asked.
 - Conventional commit messages, matching history: `feat(scope): …`, `fix(scope): …`, `refactor(scope): …`, `perf: …`, `chore: …`, `docs: …`.
 
+- **Accent (`--accent`) is for key moments only.** Use it on the hero title and status dot, the primary Email and Resume buttons, and hover/focus states. Never on static text, borders, metrics or decoration. In a 1440px screenshot, each section below the hero should show red in at most one or two places.
+- **One border per card.** A card gets one outer border. Don't put bordered boxes inside bordered cards; use a hairline divider or plain text.
+- **Pills are for project tech and article tags only.** Everything else (Experience stats and stack, case-study stack, capabilities) is a single DM Mono line.
+- **Section spacing comes from `.portfolio-section` and `.portfolio-section--minor` in `index.css`.** Don't add `py-*` classes to sections, and render every section header through `SectionHeader`.
+- **Type:** DM Sans for prose and headings, DM Mono (`font-mono`) for labels, metadata and data.
+
 ## Known follow-ups (not done yet)
 
-1. Main JS chunk is ~464 KB (down from ~513 KB). The target was under 350 KB. The remaining weight is React, `motion` and the core page code. Next steps would be `LazyMotion` with `m.*` components, or splitting Experience and CaseStudies data.
-2. At 375px the hero title and summary run past the right edge (`portfolio-hero-title` and the hero column). This predates the recent cleanup and is not fixed.
-3. Several sections have the same id on a wrapper `<div>` and on the component's own `<section>` (for example `education`, `skills`, `writing`). Remove one of them.
-4. `AnimatedBackground.tsx` is not rendered anywhere. Delete it or use it.
-5. `ResumeModal` is code-split, but its PDF asset is still emitted to `dist/assets` (about 86 KB).
+1. Main JS chunk is ~450 KB (down from ~513 KB). The target was under 350 KB. The remaining weight is React, `motion` and the core page code. Next steps would be `LazyMotion` with `m.*` components, or splitting Experience and CaseStudies data.
+2. `ResumeModal` is code-split, but its PDF asset is still emitted to `dist/assets` (about 86 KB).
