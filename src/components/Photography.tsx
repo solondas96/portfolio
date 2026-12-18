@@ -16,7 +16,7 @@ export default function Photography() {
 
   if (PHOTOS.length === 0) {
     return (
-      <section id="photography" className="portfolio-section px-5 py-10 sm:px-8 lg:px-12">
+      <section className="portfolio-section px-5 py-10 sm:px-8 lg:px-12">
         <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 border-y border-black/20 dark:border-white/20 py-5">
           <p className="section-kicker">Off the clock: photography</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs">
@@ -41,7 +41,7 @@ export default function Photography() {
   }
 
   return (
-    <section id="photography" className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+    <section className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

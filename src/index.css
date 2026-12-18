@@ -145,7 +145,7 @@ body {
   }
 
   .portfolio-hero-title {
-    font-size: clamp(3rem, 15vw, 4.7rem);
+    font-size: clamp(2.4rem, 13vw, 4.7rem);
   }
 }
 

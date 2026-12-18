@@ -85,7 +85,7 @@ export default function Skills({ data, selectedSkill, onSelectSkill }: SkillsPro
   if (!data || data.length === 0) return null;
 
   return (
-    <section id="skills" className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+    <section className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10">
         {/* Section Header */}
         <motion.div

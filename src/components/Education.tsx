@@ -12,7 +12,7 @@ export default function Education({
   if ((!data || data.length === 0) && certifications.length === 0) return null;
 
   return (
-    <section id="education" className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+    <section className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

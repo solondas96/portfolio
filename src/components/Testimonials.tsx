@@ -50,7 +50,7 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
   if (!data || data.length === 0) return null;
 
   return (
-    <section id="testimonials" className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+    <section className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-12">
         {/* Section Header */}
         <motion.div

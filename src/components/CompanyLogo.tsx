@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 export function SwissReLogo({ className = 'h-7' }: { className?: string }) {
   return (
@@ -23,6 +23,7 @@ export function SwissReLogo({ className = 'h-7' }: { className?: string }) {
 }
 
 export function ABInBevLogo({ className = 'h-6' }: { className?: string }) {
+  const gradId = useId();
   return (
     <svg
       viewBox="0 0 1863 344"
@@ -31,7 +32,7 @@ export function ABInBevLogo({ className = 'h-6' }: { className?: string }) {
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
-        <linearGradient id="abiEagleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#cd9f28" />
           <stop offset="100%" stopColor="#ecd80b" />
         </linearGradient>
@@ -41,7 +42,7 @@ export function ABInBevLogo({ className = 'h-6' }: { className?: string }) {
           {/* Eagle Emblem with Gold Gradient */}
           <path
             d="M 264.516,977.191 C 182.121,1006.72 99.3164,1028.05 17.2539,1042.12 42.0742,909.211 87.918,777.922 156.91,653.102 358.426,288.512 709.891,59.582 1091.91,0 1078.01,399.391 754.352,801.582 264.516,977.191 Z m 46.652,405.039 c 646.625,56.4 1144.322,560.25 1204.312,1172.88 -281.71,49.87 -581.652,7.42 -851.535,-141.75 C 271.785,2196.6 36.2578,1806.41 0,1391.24 c 100.887,-14.61 205.055,-18.26 311.168,-9.01 z M 1291.88,980.789 c -16.54,-359.648 96.94,-695.09 298.77,-961.1093 111.48,26.6094 221.3,68.2109 326.5,126.3513 626.09,346.059 853.09,1134.159 507.03,1760.259 -74.55,134.88 -169.7,251.11 -279.23,347.21 C 1662.4,2028.28 1318.03,1549.63 1291.88,980.789"
-            fill="url(#abiEagleGrad)"
+            fill={`url(#${gradId})`}
           />
           {/* ABInBev Lettering */}
           <path

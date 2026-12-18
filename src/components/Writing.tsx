@@ -45,7 +45,7 @@ export default function Writing() {
   const visibleArticles = showAll ? filteredArticles : filteredArticles.slice(0, 5);
 
   return (
-    <section id="writing" className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+    <section className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10">
         {/* Section Header */}
         <motion.div

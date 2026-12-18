@@ -173,7 +173,9 @@ function PortfolioContent() {
         )}
 
         {/* Photography: no nav entry, sits just before Contact */}
-        <Photography />
+        <div id="photography">
+          <Photography />
+        </div>
 
         <div id="contact">
           <ClosingCTA

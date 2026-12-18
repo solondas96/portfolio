@@ -59,7 +59,7 @@ export default function Hero({
       {/* Background Interactive Data Flow Canvas */}
       <DataFlowCanvas />
 
-      <div className="relative z-10 flex w-full max-w-[1440px] flex-col gap-8">
+      <div className="relative z-10 flex w-full min-w-0 max-w-[1440px] flex-col gap-8">
         <motion.div
           {...entrance}
           className="flex max-w-6xl flex-col gap-5"
