@@ -52,7 +52,7 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
 
   return (
     <section className="portfolio-section px-5 sm:px-8 lg:px-12">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-12">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8">
         {/* Section Header */}
         <SectionHeader
           kicker="Endorsements"
@@ -85,7 +85,7 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
                 <span>{cat.label}</span>
                 <span
                   className={`font-mono text-[10px] ${
-                    activeTab === cat.id ? 'text-white' : 'text-[#6c6b64] dark:text-[#78766e]'
+                    activeTab === cat.id ? 'text-white dark:text-[#151514]' : 'text-[#6c6b64] dark:text-[#78766e]'
                   }`}
                 >
                   ({count})

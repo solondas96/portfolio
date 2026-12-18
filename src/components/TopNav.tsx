@@ -204,7 +204,7 @@ export default function TopNav({
                     onClick={() => setDrawerOpen(false)}
                     className={`border-b border-black/10 dark:border-white/10 px-0 py-2.5 text-sm font-medium transition-colors ${
                       activeSection === section.id
-                        ? 'text-[var(--accent)]'
+                        ? 'text-[var(--text-primary)] font-semibold'
                         : 'text-[#151514] dark:text-[#f4f0e8] hover:text-[var(--accent)]'
                     }`}
                   >

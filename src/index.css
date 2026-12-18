@@ -106,12 +106,12 @@ body {
 
 /* Section rhythm: major sections get the full band, minor ones a shorter one. */
 .portfolio-section {
-  padding-block: clamp(4rem, 7vw, 6.5rem);
+  padding-block: clamp(3.5rem, 5vw, 4.75rem);
   background: linear-gradient(90deg, var(--bg-section-start), var(--bg-section-end));
 }
 
 .portfolio-section--minor {
-  padding-block: clamp(2.5rem, 4.5vw, 4rem);
+  padding-block: clamp(2.25rem, 3.5vw, 3.25rem);
 }
 
 .portfolio-hero-title {

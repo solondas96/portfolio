@@ -23,7 +23,7 @@ export default function Skills({ data }: SkillsProps) {
 
   return (
     <section className="portfolio-section px-5 sm:px-8 lg:px-12">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8">
         <SectionHeader
           kicker="02 / Technical Capabilities"
           meta={<>{data.length} Architectural Domains · {totalSkillsCount} Capabilities</>}

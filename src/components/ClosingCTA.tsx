@@ -76,7 +76,7 @@ export default function ClosingCTA({ email, links, availability, calendly }: Clo
             onClick={() => trackEvent('email_click')}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#151514] dark:hover:bg-[#f4f0e8] dark:hover:text-[#151514]"
+            className="group inline-flex items-center gap-2 bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[#151514] transition-colors hover:bg-[#151514] hover:text-white dark:hover:bg-[#f4f0e8] dark:hover:text-[#151514]"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
             Email Me

@@ -55,7 +55,7 @@ export default function Hero({
 
 
   return (
-    <section className="portfolio-hero relative flex min-h-screen flex-col justify-end px-5 pb-10 pt-28 sm:px-8 lg:px-12 overflow-hidden">
+    <section className="portfolio-hero relative flex min-h-screen flex-col justify-end px-5 pb-8 pt-24 sm:px-8 lg:px-12 overflow-hidden">
       <div className="relative z-10 flex w-full min-w-0 max-w-[1440px] flex-col gap-10">
       <div className="grid min-w-0 gap-10 lg:grid-cols-12 lg:items-center">
       <div className="flex min-w-0 flex-col gap-8 lg:col-span-7">
@@ -122,7 +122,7 @@ export default function Hero({
           {onOpenResume && (
             <motion.button
               onClick={onOpenResume}
-              className="group inline-flex items-center justify-center gap-2 bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#151514] dark:hover:bg-white dark:hover:text-[#141413]"
+              className="group inline-flex items-center justify-center gap-2 bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[#151514] transition-colors hover:bg-[#151514] hover:text-white dark:hover:bg-white dark:hover:text-[#141413]"
             >
               <FileText className="h-4 w-4" />
               <span>Resume / CV</span>
