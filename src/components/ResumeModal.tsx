@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useId, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Download, ExternalLink, FileText, CheckCircle2 } from 'lucide-react';
 import resumePdf from '../data/resume.pdf';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -9,6 +10,10 @@ interface ResumeModalProps {
 }
 
 export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
+  const titleId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, isOpen);
+
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -46,6 +51,10 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
           {/* Modal Container */}
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
             initial={{ opacity: 0, scale: 0.95, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 16 }}
@@ -59,7 +68,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                   <FileText className="h-4 w-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold tracking-tight text-[#151514] dark:text-[#f4f0e8]">
+                  <h3 id={titleId} className="text-sm font-bold tracking-tight text-[#151514] dark:text-[#f4f0e8]">
                     Solon Das — Curriculum Vitae
                   </h3>
                   <p className="text-xs text-[#6c6b64] dark:text-[#78766e]">

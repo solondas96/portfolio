@@ -22,6 +22,7 @@ import {
   Instagram,
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -45,6 +46,8 @@ export default function CommandPalette({ isOpen, onClose, onOpenResume }: Comman
   const [copiedAction, setCopiedAction] = useState<string | null>(null);
   const { theme, toggleTheme } = useTheme();
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, isOpen);
 
   const navigateTo = (id: string) => {
     onClose();
@@ -304,6 +307,10 @@ export default function CommandPalette({ isOpen, onClose, onOpenResume }: Comman
           />
 
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Command palette"
             initial={{ opacity: 0, scale: 0.96, y: -10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -10 }}
@@ -316,6 +323,7 @@ export default function CommandPalette({ isOpen, onClose, onOpenResume }: Comman
               <input
                 ref={inputRef}
                 type="text"
+                aria-label="Search commands and sections"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Type a command or search sections (e.g. 'Resume', 'Spark', 'Swiss Re')..."

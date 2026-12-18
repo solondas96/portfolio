@@ -6,6 +6,8 @@ export default function AnimatedBackground() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    // Under reduced motion, draw one static frame and don't loop.
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
@@ -105,7 +107,7 @@ export default function AnimatedBackground() {
         }
       }
 
-      animationFrameId = requestAnimationFrame(animate);
+      if (!reduceMotion) animationFrameId = requestAnimationFrame(animate);
     };
 
     const handleResize = () => {

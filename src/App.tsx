@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { MotionConfig } from 'motion/react';
 import TopNav from './components/TopNav';
 import TrustStrip from './components/TrustStrip';
 import Hero from './components/Hero';
@@ -75,6 +76,13 @@ function PortfolioContent() {
 
   return (
     <div className="portfolio-shell min-h-screen">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-[#151514] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      >
+        Skip to content
+      </a>
+
       <TopNav
         sections={availableSections}
         activeSection={activeSection}
@@ -84,7 +92,7 @@ function PortfolioContent() {
         onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
       />
 
-      <main>
+      <main id="main">
         <div id="hero">
           <Hero
             data={resumeData.basics}
@@ -192,8 +200,10 @@ function PortfolioContent() {
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <PortfolioContent />
-    </ThemeProvider>
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <PortfolioContent />
+      </ThemeProvider>
+    </MotionConfig>
   );
 }

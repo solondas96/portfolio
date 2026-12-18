@@ -1,6 +1,7 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { Photo } from '../data/photos';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 
 interface PhotoLightboxProps {
   photos: Photo[];
@@ -12,6 +13,8 @@ interface PhotoLightboxProps {
 // Full-size viewer for the photo grid. Esc closes, arrow keys move between photos.
 export default function PhotoLightbox({ photos, index, onClose, onChange }: PhotoLightboxProps) {
   const isOpen = index !== null;
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, isOpen);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -31,6 +34,7 @@ export default function PhotoLightbox({ photos, index, onClose, onChange }: Phot
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={photo.alt}

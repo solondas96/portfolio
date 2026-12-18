@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useId, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   X,
@@ -11,6 +11,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import { ProjectItem } from '../data/projects';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 
 interface ProjectSandboxModalProps {
   project: ProjectItem | null;
@@ -21,6 +22,9 @@ export default function ProjectSandboxModal({ project, onClose }: ProjectSandbox
   const [viewport, setViewport] = useState<'desktop' | 'mobile'>('desktop');
   const [iframeKey, setIframeKey] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
+  const titleId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, project !== null);
 
   // Close on ESC
   useEffect(() => {
@@ -68,6 +72,10 @@ export default function ProjectSandboxModal({ project, onClose }: ProjectSandbox
 
         {/* Modal Window Container */}
         <motion.div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={titleId}
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -81,16 +89,19 @@ export default function ProjectSandboxModal({ project, onClose }: ProjectSandbox
               <div className="flex items-center gap-1.5">
                 <button
                   onClick={onClose}
+                  aria-label="Close sandbox"
                   className="h-3 w-3 rounded-full bg-[#e34f3c] hover:opacity-80 transition-opacity"
                   title="Close"
                 />
                 <button
                   onClick={handleRefresh}
+                  aria-label="Reload sandbox"
                   className="h-3 w-3 rounded-full bg-[#cd9f28] hover:opacity-80 transition-opacity"
                   title="Reload"
                 />
                 <button
                   onClick={() => setViewport(viewport === 'desktop' ? 'mobile' : 'desktop')}
+                  aria-label="Toggle desktop and mobile view"
                   className="h-3 w-3 rounded-full bg-[#3a7065] hover:opacity-80 transition-opacity"
                   title="Toggle Viewport"
                 />
@@ -102,7 +113,7 @@ export default function ProjectSandboxModal({ project, onClose }: ProjectSandbox
                 <span className="font-mono text-xs uppercase tracking-wider text-[#e34f3c] font-semibold">
                   LIVE SANDBOX
                 </span>
-                <span className="text-sm font-semibold text-[#151514] dark:text-[#f4f0e8] truncate max-w-[180px] sm:max-w-xs">
+                <span id={titleId} className="text-sm font-semibold text-[#151514] dark:text-[#f4f0e8] truncate max-w-[180px] sm:max-w-xs">
                   {project.title}
                 </span>
               </div>
@@ -137,6 +148,7 @@ export default function ProjectSandboxModal({ project, onClose }: ProjectSandbox
                       : 'text-[#6c6b64] dark:text-[#a8a69e] hover:text-[#151514] dark:hover:text-[#f4f0e8]'
                   }`}
                   title="Mobile View (380px)"
+                  aria-label="Mobile view (380px)"
                 >
                   <Smartphone className="h-3.5 w-3.5" />
                   <span className="hidden md:inline">Mobile</span>
@@ -147,6 +159,7 @@ export default function ProjectSandboxModal({ project, onClose }: ProjectSandbox
                 onClick={handleRefresh}
                 className="flex h-8 w-8 items-center justify-center rounded border border-black/20 dark:border-white/20 text-[#6c6b64] dark:text-[#a8a69e] hover:text-[#151514] dark:hover:text-[#f4f0e8] hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
                 title="Reload Sandbox"
+                aria-label="Reload sandbox"
               >
                 <RotateCw className="h-3.5 w-3.5" />
               </button>
@@ -158,6 +171,7 @@ export default function ProjectSandboxModal({ project, onClose }: ProjectSandbox
                   rel="noopener noreferrer"
                   className="flex h-8 w-8 items-center justify-center rounded border border-black/20 dark:border-white/20 text-[#6c6b64] dark:text-[#a8a69e] hover:text-[#e34f3c] hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
                   title="Open in new window"
+                  aria-label="Open sandbox in new window"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
@@ -167,6 +181,7 @@ export default function ProjectSandboxModal({ project, onClose }: ProjectSandbox
                 onClick={onClose}
                 className="flex h-8 w-8 items-center justify-center rounded border border-black/20 dark:border-white/20 text-[#151514] dark:text-[#f4f0e8] hover:bg-[#e34f3c] hover:text-white transition-colors"
                 title="Close (Esc)"
+                aria-label="Close sandbox"
               >
                 <X className="h-4 w-4" />
               </button>

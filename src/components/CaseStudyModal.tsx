@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useId, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, CheckCircle, ArrowRight, Layers, Cpu, Award } from 'lucide-react';
 import { CaseStudy } from '../data/caseStudies';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 
 interface CaseStudyModalProps {
   caseStudy: CaseStudy | null;
@@ -9,6 +10,10 @@ interface CaseStudyModalProps {
 }
 
 export default function CaseStudyModal({ caseStudy, onClose }: CaseStudyModalProps) {
+  const titleId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, caseStudy !== null);
+
   useEffect(() => {
     if (!caseStudy) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -45,6 +50,10 @@ export default function CaseStudyModal({ caseStudy, onClose }: CaseStudyModalPro
 
           {/* Modal Container */}
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
             initial={{ opacity: 0, scale: 0.95, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 16 }}
@@ -76,7 +85,7 @@ export default function CaseStudyModal({ caseStudy, onClose }: CaseStudyModalPro
                 <span className="inline-block bg-[#e34f3c]/10 text-[#e34f3c] px-2.5 py-1 text-xs font-semibold tracking-wider uppercase mb-3">
                   {caseStudy.tag}
                 </span>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight text-[#151514] dark:text-[#f4f0e8]">
+                <h2 id={titleId} className="text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight text-[#151514] dark:text-[#f4f0e8]">
                   {caseStudy.title}
                 </h2>
                 <p className="mt-3 text-base text-[#4d4c47] dark:text-[#b5b2a8] leading-relaxed">

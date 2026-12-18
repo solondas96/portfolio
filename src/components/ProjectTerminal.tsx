@@ -517,6 +517,7 @@ export default function ProjectTerminal({ onPlayProject, onExit }: ProjectTermin
           <input
             ref={inputRef}
             type="text"
+            aria-label="Terminal command"
             value={inputVal}
             onChange={(e) => setInputVal(e.target.value)}
             onKeyDown={handleKeyDown}

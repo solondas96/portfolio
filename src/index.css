@@ -44,7 +44,7 @@ html.dark,
   --bg-row-active: #242422;
   --text-primary: #f4f0e8;
   --text-secondary: #b5b2a8;
-  --text-muted: #7c7a72;
+  --text-muted: #7e7c74;
   --border: rgba(244, 240, 232, 0.16);
   --border-subtle: rgba(244, 240, 232, 0.1);
   --border-strong: rgba(244, 240, 232, 0.28);
@@ -57,6 +57,20 @@ html.dark,
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Reduced motion: no smooth scrolling, no long transitions or looping animations. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 body {
