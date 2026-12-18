@@ -83,9 +83,10 @@ export default function Projects() {
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8">
         {/* Section Header */}
         <SectionHeader
+          variant="minor"
           kicker="02 / Selected Work & GitHub"
           meta="Open-source ecosystems & applied labs"
-          title="Projects, experiments & live sandboxes."
+          title="Projects"
           description="Explore playable browser game engines, NLP research theses, and production generative AI systems. Launch interactive in-app sandboxes directly or query the developer CLI below."
           actions={
             <div className="flex items-center rounded-lg border border-black/20 dark:border-white/20 p-1 bg-black/[0.03] dark:bg-white/[0.03]">
@@ -206,7 +207,7 @@ export default function Projects() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-50px' }}
                   transition={{ duration: 0.4, delay: index * 0.05 }}
-                  className="group flex flex-col justify-between border-b border-black/20 dark:border-white/20 py-7 md:px-6 md:odd:border-r md:first:pl-0 md:nth-[2n]:pr-0 hover:bg-black/[0.015] dark:hover:bg-white/[0.015] transition-colors"
+                  className="group flex flex-col justify-between border-b border-black/20 dark:border-white/20 py-6 md:px-6 md:odd:border-r md:first:pl-0 md:nth-[2n]:pr-0 hover:bg-black/[0.015] dark:hover:bg-white/[0.015] transition-colors"
                 >
                   <div className="flex flex-col gap-5">
                     {/* Top Row: Category Tag & Language Badge */}

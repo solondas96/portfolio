@@ -50,9 +50,10 @@ export default function Writing() {
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8">
         {/* Section Header */}
         <SectionHeader
+          variant="minor"
           kicker="Publications & Insights"
           meta={<>Towards Data Engineering · Medium (@solondas96)</>}
-          title="Deconstructing architectures in public."
+          title="Writing"
           description="Published technical deep-dives on AI Operating Systems, production Agentic workflows, Palantir Foundry, Multimodal VLMs, and distributed Apache Spark optimization."
         />
 
@@ -98,7 +99,7 @@ export default function Writing() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 15 }}
                 transition={{ duration: 0.3, delay: index * 0.05 }}
-                className="group grid grid-cols-1 gap-4 border-b border-black/20 dark:border-white/20 py-7 md:grid-cols-[140px_1fr_130px] md:items-baseline md:gap-8 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors px-2"
+                className="group grid grid-cols-1 gap-4 border-b border-black/20 dark:border-white/20 py-5 md:grid-cols-[140px_1fr_130px] md:items-baseline md:gap-8 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors px-2"
               >
                 {/* Index & Category Tag */}
                 <div className="flex flex-wrap items-center gap-2 md:flex-col md:items-start md:gap-1.5">

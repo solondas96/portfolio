@@ -35,7 +35,7 @@ src/data/                # all content (see below)
 public/                  # logos/*.svg, favicon.svg, apple-touch-icon.png, og-image.png, robots.txt, sitemap.xml, photos/
 ```
 
-Section order (set in `App.tsx`): TopNav (with skip link) → Hero (copy, then `ImpactStrip`) → TrustStrip → Experience (+ Leadership "How I lead") → CaseStudies → Projects → Skills ("Capabilities", a six-row list) → Writing → Testimonials → Education (+ certifications) → Photography → Contact (`ClosingCTA`, `#contact`) → footer.
+Section order (set in `App.tsx`): TopNav (with skip link) → Hero (single column: badge, name, summary with mobile "More", `ImpactStrip`, Resume and Email buttons, icon-only links) → TrustStrip → Experience (+ Leadership "How I lead") → CaseStudies → Projects → Skills ("Capabilities", a six-row list) → Writing → Testimonials → Education (+ certifications) → Photography → Contact (`ClosingCTA`, `#contact`) → footer.
 
 Shared pieces: `SectionHeader.tsx` (kicker, title and lead text for every section; `variant="major"` or `"minor"`).
 
@@ -106,5 +106,5 @@ Off unless `VITE_ANALYTICS_DOMAIN` and `VITE_ANALYTICS_SRC` are set at build tim
 
 ## Known follow-ups (not done yet)
 
-1. Main JS chunk is ~450 KB (down from ~513 KB). The target was under 350 KB. The remaining weight is React, `motion` and the core page code. Next steps would be `LazyMotion` with `m.*` components, or splitting Experience and CaseStudies data.
+1. Main JS chunk is ~448 KB (down from ~513 KB). The target was under 350 KB. The remaining weight is React, `motion` and the core page code. Next steps would be `LazyMotion` with `m.*` components, or splitting Experience and CaseStudies data.
 2. `ResumeModal` is code-split, but its PDF asset is still emitted to `dist/assets` (about 86 KB).

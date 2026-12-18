@@ -42,7 +42,7 @@ export default function ClosingCTA({ email, links, availability, calendly }: Clo
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-100px' }}
         transition={{ duration: 0.6 }}
-        className="mx-auto flex max-w-[1440px] flex-col gap-7 border-y border-black/20 py-10 dark:border-white/20 sm:py-14"
+        className="mx-auto flex max-w-[1440px] flex-col gap-7 border-y border-black/20 py-10 dark:border-white/20 sm:py-12"
       >
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
           <span>Contact</span>

@@ -55,9 +55,10 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8">
         {/* Section Header */}
         <SectionHeader
+          variant="minor"
           kicker="Endorsements"
           meta="13 Recommendations from Leaders"
-          title="Trusted in the work."
+          title="Recommendations"
           description="What engineering managers, principal architects, and product partners have to say about working alongside me on enterprise AI and data platforms."
         />
 
@@ -103,7 +104,7 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4, delay: (index % 4) * 0.08 }}
-              className="group flex h-full min-h-80 flex-col justify-between gap-6 border-b border-black/20 dark:border-white/20 py-7 md:px-7 md:odd:border-r md:first:pl-0 hover:bg-black/[0.015] dark:hover:bg-white/[0.015] transition-colors"
+              className="group flex h-full min-h-80 flex-col justify-between gap-6 border-b border-black/20 dark:border-white/20 py-6 md:px-7 md:odd:border-r md:first:pl-0 hover:bg-black/[0.015] dark:hover:bg-white/[0.015] transition-colors"
             >
               <div>
                 <MessageSquareQuote className="mb-5 h-7 w-7 text-[var(--text-muted)]" />

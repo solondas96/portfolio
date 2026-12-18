@@ -124,7 +124,7 @@ export default function Experience({ data }: ExperienceProps) {
         </SectionHeader>
 
         {/* Timeline Stream */}
-        <div className="relative flex flex-col gap-8">
+        <div className="relative flex flex-col gap-6">
           {/* Vertical Track Spine (Desktop & Tablet) */}
           <div className="hidden sm:block absolute left-[23px] top-8 bottom-8 w-px bg-gradient-to-b from-[var(--text-muted)] via-black/20 dark:via-white/20 to-transparent" />
 
@@ -177,7 +177,7 @@ export default function Experience({ data }: ExperienceProps) {
                   {/* Card Header (Clickable Accordion Trigger) */}
                   <div
                     onClick={() => toggleIndex(index)}
-                    className="cursor-pointer p-5 sm:p-7 flex flex-col gap-4 select-none"
+                    className="cursor-pointer p-5 sm:p-6 flex flex-col gap-4 select-none"
                   >
                     {/* Top Row: Official Logo, Badge & Dates */}
                     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -228,10 +228,10 @@ export default function Experience({ data }: ExperienceProps) {
                       </div>
                     </div>
 
-                    {/* Key stats and stack as one mono line */}
-                    {((meta.keyStats?.length ?? 0) > 0 || (meta.tags?.length ?? 0) > 0) && (
+                    {/* Tech stack as one mono line */}
+                    {(meta.tags?.length ?? 0) > 0 && (
                       <p className="m-0 font-mono text-xs leading-relaxed text-[var(--text-secondary)]">
-                        {[...(meta.keyStats ?? []), ...(meta.tags ?? [])].join(' · ')}
+                        {(meta.tags ?? []).join(' · ')}
                       </p>
                     )}
                   </div>
@@ -250,9 +250,6 @@ export default function Experience({ data }: ExperienceProps) {
                           <div className="flex items-center justify-between pb-1">
                             <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)] font-bold">
                               Key Deliverables & Architectural Scope ({job.bullets.length})
-                            </span>
-                            <span className="font-mono text-xs text-[#6c6b64] dark:text-[#a8a69e]">
-                              Engineering Contributions
                             </span>
                           </div>
 

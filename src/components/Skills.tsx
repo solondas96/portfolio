@@ -25,9 +25,10 @@ export default function Skills({ data }: SkillsProps) {
     <section className="portfolio-section px-5 sm:px-8 lg:px-12">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8">
         <SectionHeader
+          variant="minor"
           kicker="02 / Technical Capabilities"
           meta={<>{data.length} Architectural Domains · {totalSkillsCount} Capabilities</>}
-          title="Technical depth, structured for impact."
+          title="Capabilities"
           description="The distributed engines, semantic ontologies, and GenAI frameworks I deploy to engineer resilient enterprise platforms."
         />
 
@@ -41,7 +42,7 @@ export default function Skills({ data }: SkillsProps) {
           {data.map((g, index) => (
             <li
               key={g.group}
-              className="grid gap-3 border-t border-black/20 py-6 dark:border-white/20 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-8"
+              className="grid gap-3 border-t border-black/20 py-5 dark:border-white/20 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-8"
             >
               <div className="flex min-w-0 flex-col gap-1.5">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">

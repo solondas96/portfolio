@@ -1,8 +1,7 @@
 import React from 'react';
-import { motion } from 'motion/react';
 import SectionHeader from './SectionHeader';
 
-// One section for Education, with certifications as a sub-list.
+// Education as a plain list of rows, certifications as one inline list.
 export default function Education({
   data,
   certifications = [],
@@ -18,43 +17,33 @@ export default function Education({
         <SectionHeader
           variant="minor"
           kicker="Education"
-          title="Foundations that keep evolving."
+          title="Education & Certifications"
           description="Formal study in data science, shaped by years of hands-on platform engineering."
         />
 
         {data.length > 0 && (
-          <div className="grid grid-cols-1 border-t border-black/20 sm:grid-cols-2 lg:grid-cols-3">
+          <ol className="m-0 list-none border-t border-black/20 p-0 dark:border-white/20">
             {data.map((edu, index) => (
-              <motion.div
+              <li
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="flex min-h-52 flex-col justify-between gap-8 border-b border-black/20 py-6 sm:px-6 sm:odd:border-r sm:first:pl-0 lg:nth-[3n]:border-r-0"
+                className="grid gap-1.5 border-b border-black/20 py-5 dark:border-white/20 sm:grid-cols-[10rem_minmax(0,1fr)_minmax(0,1fr)] sm:items-baseline sm:gap-6"
               >
-                <div className="flex flex-col gap-2">
-                  <p className="section-kicker">{edu.dates}</p>
-                  <h3 className="text-xl font-medium text-[#151514]">
-                    {edu.degree}
-                  </h3>
-                  <p className="text-base font-medium text-[var(--text-muted)]">
-                    {edu.institution}
-                  </p>
-                </div>
-              </motion.div>
+                <p className="section-kicker">{edu.dates}</p>
+                <h3 className="text-lg font-medium text-[var(--text-primary)]">{edu.degree}</h3>
+                <p className="text-base text-[var(--text-muted)]">{edu.institution}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         )}
 
         {certifications.length > 0 && (
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3">
             <p className="section-kicker">Certifications</p>
-            <ul className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-base text-[var(--text-primary)]">
               {certifications.map((cert) => (
-                <li key={cert} className="flex items-center gap-3 border-b border-black/10 dark:border-white/10 py-3">
-                  <span className="h-2 w-2 shrink-0 bg-[var(--text-muted)]" />
-                  <span className="text-base font-medium text-[#151514] dark:text-[#f4f0e8]">{cert}</span>
+                <li key={cert} className="inline-flex items-center gap-2">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-[var(--text-muted)]" />
+                  {cert}
                 </li>
               ))}
             </ul>
