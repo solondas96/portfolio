@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import SectionHeader from './SectionHeader';
 import {
   Sparkles,
   Cpu,
@@ -85,36 +86,15 @@ export default function Skills({ data, selectedSkill, onSelectSkill }: SkillsPro
   if (!data || data.length === 0) return null;
 
   return (
-    <section className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+    <section className="portfolio-section px-5 sm:px-8 lg:px-12">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
-          className="grid gap-6 border-t border-black/20 dark:border-white/20 pt-5 lg:grid-cols-[1fr_2fr]"
-        >
-          <div className="flex flex-col gap-2">
-            <p className="section-kicker">02 / Technical Capabilities</p>
-            <div className="flex items-center gap-2 font-mono text-xs text-[#6c6b64] dark:text-[#a8a69e]">
-              <span>6 Architectural Domains</span>
-              <span>·</span>
-              <span>{totalSkillsCount} Capabilities</span>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-4">
-            <h2 className="section-title text-[#151514] dark:text-[#f4f0e8]">
-              Technical depth, structured for impact.
-            </h2>
-            <p className="max-w-2xl text-base leading-relaxed text-[#4d4c47] dark:text-[#b5b2a8] sm:text-lg">
-              The distributed engines, semantic ontologies, and GenAI frameworks I deploy to
-              engineer resilient enterprise platforms. Click any capability pill to cross-filter work
-              history, case studies, and projects.
-            </p>
-          </div>
-        </motion.div>
+        <SectionHeader
+          kicker="02 / Technical Capabilities"
+          meta={<>6 Architectural Domains · {totalSkillsCount} Capabilities</>}
+          title="Technical depth, structured for impact."
+          description="The distributed engines, semantic ontologies, and GenAI frameworks I deploy to engineer resilient enterprise platforms. Click any capability pill to cross-filter work history, case studies, and projects."
+        />
 
         {/* Active Cross-Filtering Banner */}
         <AnimatePresence>

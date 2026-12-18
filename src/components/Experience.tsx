@@ -12,6 +12,7 @@ import {
   Minimize2,
 } from 'lucide-react';
 import CompanyLogo from './CompanyLogo';
+import SectionHeader from './SectionHeader';
 
 interface ExperienceProps {
   data: any[];
@@ -123,37 +124,15 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
   };
 
   return (
-    <section className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+    <section className="portfolio-section px-5 sm:px-8 lg:px-12">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-12">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
-          className="grid gap-6 border-t border-black/20 dark:border-white/20 pt-5 lg:grid-cols-[1fr_2fr]"
-        >
-          <div className="flex flex-col gap-2">
-            <p className="section-kicker">01 / Career Timeline</p>
-            <span className="font-mono text-xs text-[#6c6b64] dark:text-[#d4d1c8]">
-              Leadership, Architecture & Delivery
-            </span>
-            {selectedSkill && (
-              <div className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">
-                <Sparkles className="h-3 w-3" />
-                <span>Filtered: "{selectedSkill}"</span>
-              </div>
-            )}
-          </div>
-
-          <div className="flex flex-col gap-5">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <h2 className="section-title text-[#151514] dark:text-[#f4f0e8]">
-                Work that made complex systems move faster.
-              </h2>
-
-              {/* Expand / Collapse All Toggle */}
-              <button
+        <SectionHeader
+          kicker="01 / Career Timeline"
+          meta="Leadership, Architecture & Delivery"
+          title="Work that made complex systems move faster."
+          actions={
+            <button
                 onClick={handleToggleAll}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-black/20 dark:border-white/20 px-3.5 py-1.5 font-mono text-xs font-medium text-[#4d4c47] dark:text-[#d4d1c8] hover:border-[var(--accent)] hover:text-[var(--accent)] dark:hover:border-[#ff705e] dark:hover:text-[#ff705e] transition-colors"
                 title={isAllExpanded ? 'Collapse All Chapters' : 'Expand All Chapters'}
@@ -170,14 +149,19 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
                   </>
                 )}
               </button>
-            </div>
-
-            <p className="max-w-2xl text-base leading-relaxed text-[#4d4c47] dark:text-[#d4d1c8] sm:text-lg">
+          }
+        >
+          {selectedSkill && (
+              <div className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">
+                <Sparkles className="h-3 w-3" />
+                <span>Filtered: "{selectedSkill}"</span>
+              </div>
+            )}
+          <p className="max-w-2xl text-base leading-relaxed text-[#4d4c47] dark:text-[#d4d1c8] sm:text-lg">
               A chronological track of enterprise impact: from Palantir Foundry multi-tenant architectures and
               production LLM copilot deployments to multi-cloud Spark cost optimizations.
             </p>
-          </div>
-        </motion.div>
+        </SectionHeader>
 
         {/* Timeline Stream */}
         <div className="relative flex flex-col gap-8">

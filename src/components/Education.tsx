@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
+import SectionHeader from './SectionHeader';
 
 // One section for Education, with certifications as a sub-list.
 export default function Education({
@@ -12,23 +13,14 @@ export default function Education({
   if ((!data || data.length === 0) && certifications.length === 0) return null;
 
   return (
-    <section className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+    <section className="portfolio-section portfolio-section--minor px-5 sm:px-8 lg:px-12">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="grid gap-5 border-t border-black/20 pt-5 lg:grid-cols-[1fr_2fr]"
-        >
-          <p className="section-kicker">Education</p>
-          <div>
-            <h2 className="section-title">Foundations that keep evolving.</h2>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#4d4c47] sm:text-lg">
-              Formal study in data science, shaped by years of hands-on platform engineering.
-            </p>
-          </div>
-        </motion.div>
+        <SectionHeader
+          variant="minor"
+          kicker="Education"
+          title="Foundations that keep evolving."
+          description="Formal study in data science, shaped by years of hands-on platform engineering."
+        />
 
         {data.length > 0 && (
           <div className="grid grid-cols-1 border-t border-black/20 sm:grid-cols-2 lg:grid-cols-3">

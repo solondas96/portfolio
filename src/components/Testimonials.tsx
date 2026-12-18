@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MessageSquareQuote, ChevronDown, Sparkles } from 'lucide-react';
+import SectionHeader from './SectionHeader';
 
 interface Testimonial {
   name: string;
@@ -50,31 +51,15 @@ export default function Testimonials({ data }: { data: Testimonial[] }) {
   if (!data || data.length === 0) return null;
 
   return (
-    <section className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+    <section className="portfolio-section px-5 sm:px-8 lg:px-12">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-12">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
-          className="grid gap-5 border-t border-black/20 dark:border-white/20 pt-5 lg:grid-cols-[1fr_2fr]"
-        >
-          <div className="flex flex-col gap-2">
-            <p className="section-kicker">Endorsements</p>
-            <span className="font-mono text-xs text-[#6c6b64] dark:text-[#78766e]">
-              13 Recommendations from Leaders
-            </span>
-          </div>
-          <div>
-            <h2 className="section-title text-[#151514] dark:text-[#f4f0e8]">
-              Trusted in the work.
-            </h2>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#4d4c47] dark:text-[#b5b2a8] sm:text-lg">
-              What engineering managers, principal architects, and product partners have to say about working alongside me on enterprise AI and data platforms.
-            </p>
-          </div>
-        </motion.div>
+        <SectionHeader
+          kicker="Endorsements"
+          meta="13 Recommendations from Leaders"
+          title="Trusted in the work."
+          description="What engineering managers, principal architects, and product partners have to say about working alongside me on enterprise AI and data platforms."
+        />
 
         {/* Persona Filter Tabs */}
         <div className="flex flex-wrap items-center gap-2 border-b border-black/15 dark:border-white/15 pb-4">

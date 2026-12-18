@@ -2,6 +2,7 @@ import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight, Cpu, Sparkles, TrendingDown } from 'lucide-react';
 import { CASE_STUDIES, CaseStudy } from '../data/caseStudies';
+import SectionHeader from './SectionHeader';
 
 // Code-split: fetched the first time a case study is opened.
 const CaseStudyModal = lazy(() => import('./CaseStudyModal'));
@@ -22,26 +23,14 @@ export default function CaseStudies() {
 
   return (
     <>
-      <section className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+      <section className="portfolio-section px-5 sm:px-8 lg:px-12">
         <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-12">
           {/* Section Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.6 }}
-            className="grid gap-5 border-t border-black/20 dark:border-white/20 pt-5 lg:grid-cols-[1fr_2fr]"
-          >
-            <p className="section-kicker">Architecture Spotlight</p>
-            <div>
-              <h2 className="section-title text-[#151514] dark:text-[#f4f0e8]">
-                Systems designed for scale, precision, and business impact.
-              </h2>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#4d4c47] dark:text-[#b5b2a8] sm:text-lg">
-                Interactive architecture deep-dives highlighting the engineering decisions, pipelines, and verified outcomes behind my marquee platform builds.
-              </p>
-            </div>
-          </motion.div>
+          <SectionHeader
+            kicker="Architecture Spotlight"
+            title="Systems designed for scale, precision, and business impact."
+            description="Interactive architecture deep-dives highlighting the engineering decisions, pipelines, and verified outcomes behind my marquee platform builds."
+          />
 
           {/* Cards Grid */}
           <div className="grid grid-cols-1 border-t border-black/20 dark:border-white/20 lg:grid-cols-3">

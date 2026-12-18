@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, BookOpen, ChevronDown, Sparkles } from 'lucide-react';
 import { ARTICLES, Article } from '../data/articles';
+import SectionHeader from './SectionHeader';
 
 const CATEGORIES = [
   'All',
@@ -45,37 +46,15 @@ export default function Writing() {
   const visibleArticles = showAll ? filteredArticles : filteredArticles.slice(0, 5);
 
   return (
-    <section className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+    <section className="portfolio-section px-5 sm:px-8 lg:px-12">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
-          className="grid gap-6 border-t border-black/20 dark:border-white/20 pt-5 lg:grid-cols-[1fr_2fr]"
-        >
-          <div className="flex flex-col gap-2">
-            <p className="section-kicker">Publications & Insights</p>
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-xs text-[var(--text-muted)] font-semibold">
-                Towards Data Engineering
-              </span>
-              <span className="text-xs font-mono text-[#6c6b64] dark:text-[#78766e]">
-                · Medium (@solondas96)
-              </span>
-            </div>
-          </div>
-
-          <div>
-            <h2 className="section-title text-[#151514] dark:text-[#f4f0e8]">
-              Deconstructing architectures in public.
-            </h2>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#4d4c47] dark:text-[#b5b2a8] sm:text-lg">
-              Published technical deep-dives on AI Operating Systems, production Agentic workflows, Palantir Foundry, Multimodal VLMs, and distributed Apache Spark optimization.
-            </p>
-          </div>
-        </motion.div>
+        <SectionHeader
+          kicker="Publications & Insights"
+          meta={<>Towards Data Engineering · Medium (@solondas96)</>}
+          title="Deconstructing architectures in public."
+          description="Published technical deep-dives on AI Operating Systems, production Agentic workflows, Palantir Foundry, Multimodal VLMs, and distributed Apache Spark optimization."
+        />
 
         {/* Filter Pills */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-y border-black/20 dark:border-white/20 py-4">

@@ -15,7 +15,7 @@ export default function ClosingCTA({ email, links, availability, calendly }: Clo
   const otherLinks = links.filter((l) => l !== linkedIn);
 
   return (
-    <section className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+    <section className="portfolio-section px-5 sm:px-8 lg:px-12">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}

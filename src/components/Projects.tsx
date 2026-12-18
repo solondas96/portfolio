@@ -17,6 +17,7 @@ import {
   Layers,
 } from 'lucide-react';
 import { PROJECTS_DATA, ProjectItem } from '../data/projects';
+import SectionHeader from './SectionHeader';
 
 // Code-split: the terminal and sandbox are fetched only when the user opens them.
 const ProjectTerminal = lazy(() => import('./ProjectTerminal'));
@@ -78,31 +79,16 @@ export default function Projects() {
   };
 
   return (
-    <section className="portfolio-section px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+    <section className="portfolio-section px-5 sm:px-8 lg:px-12">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
-          className="grid gap-6 border-t border-black/20 dark:border-white/20 pt-5 lg:grid-cols-[1fr_2fr]"
-        >
-          <div className="flex flex-col gap-2">
-            <p className="section-kicker">02 / Selected Work & GitHub</p>
-            <span className="font-mono text-xs text-[#6c6b64] dark:text-[#a8a69e]">
-              Open-source ecosystems & applied labs
-            </span>
-          </div>
-
-          <div className="flex flex-col gap-5">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <h2 className="section-title text-[#151514] dark:text-[#f4f0e8]">
-                Projects, experiments & live sandboxes.
-              </h2>
-
-              {/* View Switcher Toggle */}
-              <div className="flex items-center rounded-lg border border-black/20 dark:border-white/20 p-1 bg-black/[0.03] dark:bg-white/[0.03]">
+        <SectionHeader
+          kicker="02 / Selected Work & GitHub"
+          meta="Open-source ecosystems & applied labs"
+          title="Projects, experiments & live sandboxes."
+          description="Explore playable browser game engines, NLP research theses, and production generative AI systems. Launch interactive in-app sandboxes directly or query the developer CLI below."
+          actions={
+            <div className="flex items-center rounded-lg border border-black/20 dark:border-white/20 p-1 bg-black/[0.03] dark:bg-white/[0.03]">
                 <button
                   onClick={() => setViewMode('grid')}
                   className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-medium rounded transition-all ${
@@ -126,14 +112,8 @@ export default function Projects() {
                   &gt;_ CLI Mode
                 </button>
               </div>
-            </div>
-
-            <p className="max-w-2xl text-base leading-relaxed text-[#4d4c47] dark:text-[#b5b2a8] sm:text-lg">
-              Explore playable browser game engines, NLP research theses, and production generative AI systems.
-              Launch interactive in-app sandboxes directly or query the developer CLI below.
-            </p>
-          </div>
-        </motion.div>
+          }
+        />
 
         {/* View Mode 1: Terminal Mode */}
         {viewMode === 'terminal' ? (
