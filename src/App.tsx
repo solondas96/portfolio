@@ -133,11 +133,6 @@ function PortfolioContent() {
           <Writing />
         </div>
 
-        {/* The Frame Theory / Photography Side Pursuit */}
-        <div id="photography">
-          <Photography />
-        </div>
-
         {!!(resumeData as any).testimonials?.length && (
           <div id="testimonials">
             <Testimonials data={(resumeData as any).testimonials} />
@@ -149,6 +144,9 @@ function PortfolioContent() {
             <Education data={resumeData.education} certifications={resumeData.certifications} />
           </div>
         )}
+
+        {/* Photography: no nav entry, sits just before Contact */}
+        <Photography />
 
         <div id="contact">
           <ClosingCTA email={resumeData.basics.email} links={resumeData.basics.links} />
