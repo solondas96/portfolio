@@ -18,12 +18,19 @@ import CommandPalette from './components/CommandPalette';
 import resumeData from './data/resume.json';
 import { PROJECTS_DATA } from './data/projects';
 import { ThemeProvider } from './context/ThemeContext';
+import { trackEvent } from './lib/analytics';
 
 function PortfolioContent() {
   const [activeSection, setActiveSection] = useState('hero');
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
+
+  // Every "open resume" entry point goes through here so the event is tracked once.
+  const openResume = () => {
+    trackEvent('resume_open');
+    setIsResumeOpen(true);
+  };
 
   // Keyboard shortcut for Command Palette: ⌘K or Ctrl+K
   useEffect(() => {
@@ -88,7 +95,7 @@ function PortfolioContent() {
         activeSection={activeSection}
         name={resumeData.basics.name}
         email={resumeData.basics.email}
-        onOpenResume={() => setIsResumeOpen(true)}
+        onOpenResume={openResume}
         onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
       />
 
@@ -98,7 +105,7 @@ function PortfolioContent() {
             data={resumeData.basics}
             achievements={(resumeData.achievements as any[]).filter((a) => a.featured)}
             availability={(resumeData as any).availability}
-            onOpenResume={() => setIsResumeOpen(true)}
+            onOpenResume={openResume}
           />
         </div>
 
@@ -198,7 +205,7 @@ function PortfolioContent() {
       <CommandPalette
         isOpen={isCommandPaletteOpen}
         onClose={() => setIsCommandPaletteOpen(false)}
-        onOpenResume={() => setIsResumeOpen(true)}
+        onOpenResume={openResume}
       />
     </div>
   );

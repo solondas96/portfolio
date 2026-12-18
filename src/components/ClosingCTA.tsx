@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight, Mail, Calendar } from 'lucide-react';
+import { trackEvent } from '../lib/analytics';
 
 interface ClosingCTAProps {
   email: string;
@@ -40,6 +41,7 @@ export default function ClosingCTA({ email, links, availability, calendly }: Clo
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <a
             href={`https://mail.google.com/mail/?view=cm&fs=1&to=${email}`}
+            onClick={() => trackEvent('email_click')}
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 bg-[#151514] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#e34f3c]"

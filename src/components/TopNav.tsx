@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X, Search, FileText } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
+import { trackEvent } from '../lib/analytics';
 
 type NavSection = { id: string; label: string };
 
@@ -107,6 +108,7 @@ export default function TopNav({
             {/* Email */}
             <a
               href="https://mail.google.com/mail/?view=cm&fs=1&to=solondas96@gmail.com"
+            onClick={() => trackEvent('email_click')}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden bg-[#151514] dark:bg-[#f4f0e8] px-4 py-2 text-xs font-semibold text-white dark:text-[#141413] transition-colors hover:bg-[#e34f3c] dark:hover:bg-[#e34f3c] dark:hover:text-white sm:inline-flex"
@@ -221,7 +223,10 @@ export default function TopNav({
                 href="https://mail.google.com/mail/?view=cm&fs=1&to=solondas96@gmail.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => setDrawerOpen(false)}
+                onClick={() => {
+                  trackEvent('email_click');
+                  setDrawerOpen(false);
+                }}
                 className="mt-auto bg-[#151514] dark:bg-[#f4f0e8] px-4 py-3 text-center text-sm font-semibold text-white dark:text-[#141413] transition-colors hover:bg-[#e34f3c] dark:hover:bg-[#e34f3c] dark:hover:text-white"
               >
                 Email me

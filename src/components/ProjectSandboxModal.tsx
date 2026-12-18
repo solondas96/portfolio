@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { ProjectItem } from '../data/projects';
 import { useFocusTrap } from '../hooks/useFocusTrap';
+import { trackEvent } from '../lib/analytics';
 
 interface ProjectSandboxModalProps {
   project: ProjectItem | null;
@@ -41,6 +42,7 @@ export default function ProjectSandboxModal({ project, onClose }: ProjectSandbox
       document.body.style.overflow = 'hidden';
       setIsLoading(true);
       setIframeKey((k) => k + 1);
+      trackEvent('project_play', { project: project.id });
     } else {
       document.body.style.overflow = '';
     }

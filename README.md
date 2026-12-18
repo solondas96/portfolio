@@ -82,6 +82,19 @@ Most portfolio content can be updated in [src/data/resume.json](src/data/resume.
 - Projects and Research cards
 - Testimonials and certifications
 
+## Analytics (optional)
+
+Page analytics are off by default. They turn on only when both build-time variables are set. Plausible and Umami both work; no cookies and no consent banner are needed.
+
+| Variable | Example (Plausible) | Example (Umami) |
+|---|---|---|
+| `VITE_ANALYTICS_DOMAIN` | `yourdomain.com` | your website ID |
+| `VITE_ANALYTICS_SRC` | `https://plausible.io/js/script.js` | `https://your-umami-host/script.js` |
+
+For GitHub Pages, add both as repository variables (**Settings** > **Secrets and variables** > **Actions** > **Variables**). The workflow in [deploy.yml](.github/workflows/deploy.yml) passes them into the build. For local builds, set them in the shell before `npm run build`.
+
+Three custom events are tracked when the provider supports them: `resume_open`, `email_click` and `project_play`. The code is in [src/lib/analytics.ts](src/lib/analytics.ts).
+
 ## Deployment
 
 ### GitHub Pages (Automated via GitHub Actions)

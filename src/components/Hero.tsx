@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { ArrowDown, ArrowUpRight, Mail, FileText, Clock } from 'lucide-react';
 import DataFlowCanvas from './DataFlowCanvas';
 import ImpactStrip, { ImpactItem } from './ImpactStrip';
+import { trackEvent } from '../lib/analytics';
 
 export interface Availability {
   open: boolean;
@@ -134,6 +135,7 @@ export default function Hero({
           {/* Email */}
           <motion.a
             href="https://mail.google.com/mail/?view=cm&fs=1&to=solondas96@gmail.com"
+            onClick={() => trackEvent('email_click')}
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center justify-center gap-2 border border-black/30 dark:border-white/30 px-5 py-3 text-sm font-semibold text-[#151514] dark:text-[#f4f0e8] transition-colors hover:border-[#e34f3c] hover:text-[#e34f3c]"
