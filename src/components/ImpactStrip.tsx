@@ -69,7 +69,7 @@ export default function ImpactStrip({ items }: { items: ImpactItem[] }) {
           <dt className="order-2 font-mono text-[11px] uppercase tracking-wider text-[#6c6b64] dark:text-[#a8a69e]">
             {item.title}
           </dt>
-          <dd className="order-1 m-0 font-mono text-3xl font-medium tracking-tight text-[#151514] dark:text-[#f4f0e8] sm:text-4xl">
+          <dd className="order-1 m-0 font-mono text-3xl font-medium text-[#151514] dark:text-[#f4f0e8] sm:text-4xl">
             <Counter value={item.metric} />
           </dd>
         </div>

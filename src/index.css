@@ -6,6 +6,7 @@
 @theme {
   --font-sans: "DM Sans", sans-serif;
   --font-display: "DM Sans", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
 }
 
 :root {
