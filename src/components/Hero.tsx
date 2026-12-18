@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, Mail, FileText, Linkedin, Github, BookOpen, Camera, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, Mail, FileText, Linkedin, Github, BookOpen, Camera, Aperture, type LucideIcon } from 'lucide-react';
 import ImpactStrip, { ImpactItem } from './ImpactStrip';
 import { trackEvent } from '../lib/analytics';
 
@@ -16,7 +16,8 @@ function linkIcon(name: string): LucideIcon {
   if (n.includes('linkedin')) return Linkedin;
   if (n.includes('github')) return Github;
   if (n.includes('datum')) return BookOpen;
-  if (n.includes('frame') || n.includes('afterlight')) return Camera;
+  if (n.includes('afterlight')) return Aperture;
+  if (n.includes('frame')) return Camera;
   return ArrowUpRight;
 }
 
@@ -73,7 +74,7 @@ export default function Hero({
         </motion.div>
 
         <motion.div {...entrance} className="flex flex-col gap-6">
-          <div className="flex flex-col gap-3 border-t border-black/20 dark:border-white/20 pt-5">
+          <div className="flex w-full max-w-2xl flex-col gap-3 border-t border-black/20 dark:border-white/20 pt-5">
             <p
               className={`max-w-2xl text-base leading-relaxed text-[#4d4c47] dark:text-[#b5b2a8] sm:text-lg ${
                 summaryOpen ? '' : 'line-clamp-3 sm:line-clamp-none'

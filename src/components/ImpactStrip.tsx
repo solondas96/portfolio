@@ -63,7 +63,7 @@ export default function ImpactStrip({ items }: { items: ImpactItem[] }) {
   if (!items.length) return null;
 
   return (
-    <dl className="grid w-full max-w-3xl grid-cols-2 gap-x-6 gap-y-5 border-t border-black/20 dark:border-white/20 pt-5 sm:grid-cols-4">
+    <dl className="grid w-full max-w-2xl grid-cols-2 gap-x-6 gap-y-5 border-t border-black/20 dark:border-white/20 pt-5 sm:grid-cols-4">
       {items.map((item) => (
         <div key={item.title} className="flex flex-col gap-1.5">
           <dt className="order-2 font-mono text-[11px] uppercase tracking-wider text-[#6c6b64] dark:text-[#a8a69e]">
