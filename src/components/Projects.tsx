@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Play,
@@ -17,8 +17,10 @@ import {
   Layers,
 } from 'lucide-react';
 import { PROJECTS_DATA, ProjectItem } from '../data/projects';
-import ProjectSandboxModal from './ProjectSandboxModal';
-import ProjectTerminal from './ProjectTerminal';
+
+// Code-split: the terminal and sandbox are fetched only when the user opens them.
+const ProjectTerminal = lazy(() => import('./ProjectTerminal'));
+const ProjectSandboxModal = lazy(() => import('./ProjectSandboxModal'));
 
 const CATEGORIES = [
   'All',
@@ -141,10 +143,12 @@ export default function Projects() {
             exit={{ opacity: 0, y: 15 }}
             transition={{ duration: 0.3 }}
           >
-            <ProjectTerminal
-              onPlayProject={(p) => setSandboxProject(p)}
-              onExit={() => setViewMode('grid')}
-            />
+            <Suspense fallback={null}>
+              <ProjectTerminal
+                onPlayProject={(p) => setSandboxProject(p)}
+                onExit={() => setViewMode('grid')}
+              />
+            </Suspense>
           </motion.div>
         ) : (
           /* View Mode 2: Visual Grid */
@@ -389,10 +393,14 @@ export default function Projects() {
         )}
 
         {/* Live Sandbox Modal */}
-        <ProjectSandboxModal
-          project={sandboxProject}
-          onClose={() => setSandboxProject(null)}
-        />
+        {sandboxProject && (
+          <Suspense fallback={null}>
+            <ProjectSandboxModal
+              project={sandboxProject}
+              onClose={() => setSandboxProject(null)}
+            />
+          </Suspense>
+        )}
       </div>
     </section>
   );

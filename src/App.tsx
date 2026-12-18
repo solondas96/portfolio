@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { MotionConfig } from 'motion/react';
 import TopNav from './components/TopNav';
 import TrustStrip from './components/TrustStrip';
@@ -13,8 +13,9 @@ import Leadership from './components/Leadership';
 import Education from './components/Education';
 import Testimonials from './components/Testimonials';
 import ClosingCTA from './components/ClosingCTA';
-import ResumeModal from './components/ResumeModal';
-import CommandPalette from './components/CommandPalette';
+// Modals are code-split and only fetched once they are first opened.
+const ResumeModal = lazy(() => import('./components/ResumeModal'));
+const CommandPalette = lazy(() => import('./components/CommandPalette'));
 import resumeData from './data/resume.json';
 import { PROJECTS_DATA } from './data/projects';
 import { ThemeProvider } from './context/ThemeContext';
@@ -25,6 +26,16 @@ function PortfolioContent() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
+  const [resumeMounted, setResumeMounted] = useState(false);
+  const [paletteMounted, setPaletteMounted] = useState(false);
+
+  useEffect(() => {
+    if (isResumeOpen) setResumeMounted(true);
+  }, [isResumeOpen]);
+
+  useEffect(() => {
+    if (isCommandPaletteOpen) setPaletteMounted(true);
+  }, [isCommandPaletteOpen]);
 
   // Every "open resume" entry point goes through here so the event is tracked once.
   const openResume = () => {
@@ -195,18 +206,26 @@ function PortfolioContent() {
         </div>
       </footer>
 
-      {/* Resume Modal */}
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-      />
+      {/* Resume Modal: loaded on first open, then kept mounted for its exit animation */}
+      {resumeMounted && (
+        <Suspense fallback={null}>
+          <ResumeModal
+            isOpen={isResumeOpen}
+            onClose={() => setIsResumeOpen(false)}
+          />
+        </Suspense>
+      )}
 
-      {/* Command Palette */}
-      <CommandPalette
-        isOpen={isCommandPaletteOpen}
-        onClose={() => setIsCommandPaletteOpen(false)}
-        onOpenResume={openResume}
-      />
+      {/* Command Palette: loaded on first open (⌘K), then kept mounted */}
+      {paletteMounted && (
+        <Suspense fallback={null}>
+          <CommandPalette
+            isOpen={isCommandPaletteOpen}
+            onClose={() => setIsCommandPaletteOpen(false)}
+            onOpenResume={openResume}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

@@ -1,8 +1,10 @@
-import React, { useCallback, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useState } from 'react';
 import { motion } from 'motion/react';
 import { Instagram, ArrowUpRight } from 'lucide-react';
 import { PHOTOS, PHOTO_ACCOUNTS } from '../data/photos';
-import PhotoLightbox from './PhotoLightbox';
+
+// Code-split: the lightbox is fetched on the first photo click.
+const PhotoLightbox = lazy(() => import('./PhotoLightbox'));
 
 // Photography section. With photos in data/photos.ts: a grid with a lightbox.
 // Without them: a single compact strip with the two Instagram links.
@@ -89,12 +91,16 @@ export default function Photography() {
           ))}
         </p>
 
-        <PhotoLightbox
-          photos={PHOTOS}
-          index={openIndex}
-          onClose={closeLightbox}
-          onChange={setOpenIndex}
-        />
+        {openIndex !== null && (
+          <Suspense fallback={null}>
+            <PhotoLightbox
+              photos={PHOTOS}
+              index={openIndex}
+              onClose={closeLightbox}
+              onChange={setOpenIndex}
+            />
+          </Suspense>
+        )}
       </div>
     </section>
   );

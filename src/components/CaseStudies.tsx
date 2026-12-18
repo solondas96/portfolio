@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight, Cpu, Sparkles, TrendingDown } from 'lucide-react';
 import { CASE_STUDIES, CaseStudy } from '../data/caseStudies';
-import CaseStudyModal from './CaseStudyModal';
+
+// Code-split: fetched the first time a case study is opened.
+const CaseStudyModal = lazy(() => import('./CaseStudyModal'));
 
 const getTagIcon = (tag: string) => {
   if (tag.includes('Multimodal')) return Sparkles;
@@ -12,6 +14,11 @@ const getTagIcon = (tag: string) => {
 
 export default function CaseStudies() {
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<CaseStudy | null>(null);
+  // Mount the modal on first open, then keep it mounted so its exit animation plays.
+  const [modalMounted, setModalMounted] = useState(false);
+  useEffect(() => {
+    if (selectedCaseStudy) setModalMounted(true);
+  }, [selectedCaseStudy]);
 
   return (
     <>
@@ -116,10 +123,14 @@ export default function CaseStudies() {
       </section>
 
       {/* Detail Modal */}
-      <CaseStudyModal
-        caseStudy={selectedCaseStudy}
-        onClose={() => setSelectedCaseStudy(null)}
-      />
+      {modalMounted && (
+        <Suspense fallback={null}>
+          <CaseStudyModal
+            caseStudy={selectedCaseStudy}
+            onClose={() => setSelectedCaseStudy(null)}
+          />
+        </Suspense>
+      )}
     </>
   );
 }
