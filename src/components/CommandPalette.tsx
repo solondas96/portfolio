@@ -350,8 +350,8 @@ export default function CommandPalette({ isOpen, onClose, onOpenResume }: Comman
                         <div
                           className={`flex h-7 w-7 shrink-0 items-center justify-center border ${
                             isSelected
-                              ? 'border-transparent bg-[#e34f3c] text-white'
-                              : 'border-black/20 dark:border-white/20 text-[#e34f3c]'
+                              ? 'border-transparent bg-[var(--text-muted)] text-white'
+                              : 'border-black/20 dark:border-white/20 text-[var(--text-muted)]'
                           }`}
                         >
                           <Icon className="h-3.5 w-3.5" />

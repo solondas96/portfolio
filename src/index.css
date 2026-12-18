@@ -10,6 +10,7 @@
 }
 
 :root {
+  --accent: #e34f3c;
   --bg-main: #f4f0e8;
   --bg-grid: rgba(21, 21, 20, 0.035);
   --bg-section-start: rgba(244, 240, 232, 0.94);
@@ -34,6 +35,7 @@
 
 html.dark,
 [data-theme="dark"] {
+  --accent: #ff705e;
   --bg-main: #0e0e0d;
   --bg-grid: rgba(244, 240, 232, 0.045);
   --bg-section-start: rgba(14, 14, 13, 0.96);
@@ -124,7 +126,7 @@ body {
 }
 
 .section-kicker {
-  color: #e34f3c;
+  color: var(--text-muted);
   font-family: "DM Mono", monospace;
   font-size: 0.7rem;
   font-weight: 500;
@@ -237,7 +239,7 @@ html.dark .border-black\/50 {
 
 .portfolio-shell [class*="text-cyan-"],
 .portfolio-shell [class*="text-orange-"] {
-  color: #e34f3c !important;
+  color: var(--text-secondary) !important;
 }
 
 .portfolio-shell [class*="shadow-"] {

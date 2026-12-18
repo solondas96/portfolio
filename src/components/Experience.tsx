@@ -61,7 +61,7 @@ function formatBulletWithHighlights(text: string, selectedSkill?: string | null)
       return (
         <span
           key={i}
-          className="rounded bg-[#e34f3c]/15 dark:bg-[#e34f3c]/25 px-1 py-0.5 font-semibold text-[#e34f3c] dark:text-[#ff705e] underline decoration-[#e34f3c]/40 underline-offset-2"
+          className="rounded bg-black/[0.04] px-1 py-0.5 font-semibold text-[var(--text-muted)] underline decoration-black/30 dark:decoration-white/30 underline-offset-2"
         >
           {part}
         </span>
@@ -139,7 +139,7 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
               Leadership, Architecture & Delivery
             </span>
             {selectedSkill && (
-              <div className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs text-[#e34f3c] dark:text-[#ff705e]">
+              <div className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">
                 <Sparkles className="h-3 w-3" />
                 <span>Filtered: "{selectedSkill}"</span>
               </div>
@@ -155,7 +155,7 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
               {/* Expand / Collapse All Toggle */}
               <button
                 onClick={handleToggleAll}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-black/20 dark:border-white/20 px-3.5 py-1.5 font-mono text-xs font-medium text-[#4d4c47] dark:text-[#d4d1c8] hover:border-[#e34f3c] hover:text-[#e34f3c] dark:hover:border-[#ff705e] dark:hover:text-[#ff705e] transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-black/20 dark:border-white/20 px-3.5 py-1.5 font-mono text-xs font-medium text-[#4d4c47] dark:text-[#d4d1c8] hover:border-[var(--accent)] hover:text-[var(--accent)] dark:hover:border-[#ff705e] dark:hover:text-[#ff705e] transition-colors"
                 title={isAllExpanded ? 'Collapse All Chapters' : 'Expand All Chapters'}
               >
                 {isAllExpanded ? (
@@ -182,7 +182,7 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
         {/* Timeline Stream */}
         <div className="relative flex flex-col gap-8">
           {/* Vertical Track Spine (Desktop & Tablet) */}
-          <div className="hidden sm:block absolute left-[23px] top-8 bottom-8 w-px bg-gradient-to-b from-[#e34f3c] via-black/20 dark:via-white/20 to-transparent" />
+          <div className="hidden sm:block absolute left-[23px] top-8 bottom-8 w-px bg-gradient-to-b from-[var(--text-muted)] via-black/20 dark:via-white/20 to-transparent" />
 
           {data.map((job, index) => {
             const isExpanded = expandedIndices.includes(index);
@@ -212,7 +212,7 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
                   <div
                     className={`relative flex h-12 w-12 items-center justify-center rounded-full border-2 transition-all duration-300 ${
                       isCurrent
-                        ? 'border-[#e34f3c] bg-white dark:bg-[#1a1a18] shadow-md shadow-[#e34f3c]/20 text-[#e34f3c] dark:text-[#ff705e]'
+                        ? 'border-[var(--text-muted)] bg-white dark:bg-[#1a1a18] shadow-md  text-[var(--text-muted)]'
                         : isExpanded
                         ? 'border-black/40 dark:border-white/40 bg-white dark:bg-[#1e1e1c] text-[#151514] dark:text-[#f4f0e8]'
                         : 'border-black/15 dark:border-white/15 bg-[#f4f0e8] dark:bg-[#141413] text-[#6c6b64] dark:text-[#a8a69e]'
@@ -221,8 +221,8 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
                     <span className="font-mono text-xs font-bold">0{index + 1}</span>
                     {isCurrent && (
                       <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#e34f3c] opacity-75" />
-                        <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#e34f3c]" />
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--text-muted)] opacity-75" />
+                        <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[var(--text-muted)]" />
                       </span>
                     )}
                   </div>
@@ -234,7 +234,7 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
                     isExpanded
                       ? 'border-black/25 dark:border-white/20 bg-white dark:bg-[#161615] shadow-lg dark:shadow-[0_12px_36px_rgba(0,0,0,0.6)]'
                       : 'border-black/15 dark:border-white/12 bg-white/70 dark:bg-[#141413] hover:border-black/30 dark:hover:border-white/25 hover:bg-white dark:hover:bg-[#181816]'
-                  } ${hasSkillMatch ? 'ring-2 ring-[#e34f3c]' : ''}`}
+                  } ${hasSkillMatch ? 'ring-2 ring-[var(--text-muted)]' : ''}`}
                 >
                   {/* Card Header (Clickable Accordion Trigger) */}
                   <div
@@ -250,14 +250,14 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
                         </div>
 
                         {meta.badge && (
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e34f3c]/10 dark:bg-[#e34f3c]/15 border border-[#e34f3c]/25 dark:border-[#ff705e]/30 px-3 py-1 font-mono text-xs font-semibold text-[#e34f3c] dark:text-[#ff705e]">
-                            <span className="h-2 w-2 rounded-full bg-[#e34f3c] dark:bg-[#ff705e] animate-pulse" />
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-black/[0.04] border border-[var(--text-muted)]/25 dark:border-[#ff705e]/30 px-3 py-1 font-mono text-xs font-semibold text-[var(--text-muted)]">
+                            <span className="h-2 w-2 rounded-full bg-[var(--text-muted)] animate-pulse" />
                             {meta.badge}
                           </span>
                         )}
 
                         {hasSkillMatch && (
-                          <span className="inline-flex items-center gap-1 bg-[#e34f3c] text-white text-[11px] font-mono uppercase px-2.5 py-0.5 rounded-full font-semibold shadow-sm">
+                          <span className="inline-flex items-center gap-1 bg-[var(--text-muted)] text-white text-[11px] font-mono uppercase px-2.5 py-0.5 rounded-full font-semibold shadow-sm">
                             <Check className="h-3 w-3" />
                             Skill Match
                           </span>
@@ -266,7 +266,7 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
 
                       <div className="flex items-center gap-4 font-mono text-xs text-[#6c6b64] dark:text-[#d4d1c8]">
                         <span className="flex items-center gap-1.5">
-                          <Calendar className="h-3.5 w-3.5 text-[#e34f3c] dark:text-[#ff705e]" />
+                          <Calendar className="h-3.5 w-3.5 text-[var(--text-muted)]" />
                           <span className="font-semibold text-[#151514] dark:text-white">{job.dates}</span>
                         </span>
                         <span className="hidden md:inline">·</span>
@@ -280,7 +280,7 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
                     {/* Mid Row: Role Title & Toggle Action */}
                     <div className="flex items-start justify-between gap-4 pt-1">
                       <div className="flex flex-col gap-1">
-                        <h3 className="text-xl sm:text-2xl lg:text-2xl font-bold text-[#151514] dark:text-white leading-tight tracking-tight group-hover:text-[#e34f3c] dark:group-hover:text-[#ff705e] transition-colors">
+                        <h3 className="text-xl sm:text-2xl lg:text-2xl font-bold text-[#151514] dark:text-white leading-tight tracking-tight group-hover:text-[var(--accent)] dark:group-hover:text-[#ff705e] transition-colors">
                           {job.role}
                         </h3>
                       </div>
@@ -289,7 +289,7 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
                         className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-all duration-300 ${
                           isExpanded
                             ? 'border-[#151514] bg-[#151514] text-white dark:border-white dark:bg-white dark:text-[#151514] rotate-180 shadow-md'
-                            : 'border-black/20 dark:border-white/20 text-[#6c6b64] dark:text-[#d4d1c8] hover:border-[#e34f3c] hover:text-[#e34f3c] dark:hover:border-[#ff705e] dark:hover:text-[#ff705e]'
+                            : 'border-black/20 dark:border-white/20 text-[#6c6b64] dark:text-[#d4d1c8] hover:border-[var(--accent)] hover:text-[var(--accent)] dark:hover:border-[#ff705e] dark:hover:text-[#ff705e]'
                         }`}
                         title={isExpanded ? 'Collapse' : 'Expand'}
                       >
@@ -305,7 +305,7 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
                             key={i}
                             className="inline-flex items-center gap-1.5 rounded-lg border border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.04] px-3 py-1 font-mono text-xs font-medium text-[#151514] dark:text-[#f4f0e8]"
                           >
-                            <TrendingUp className="h-3.5 w-3.5 shrink-0 text-[#e34f3c] dark:text-[#ff705e]" />
+                            <TrendingUp className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
                             <span>{stat}</span>
                           </span>
                         ))}
@@ -323,7 +323,7 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
                               key={tag}
                               className={`rounded-md px-2.5 py-0.5 font-mono text-xs transition-colors border ${
                                 isTagMatch
-                                  ? 'bg-[#e34f3c] text-white border-[#e34f3c] font-semibold'
+                                  ? 'bg-[var(--text-muted)] text-white border-[var(--text-muted)] font-semibold'
                                   : 'border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] text-[#6c6b64] dark:text-[#a8a69e] hover:border-black/25 dark:hover:border-white/20 hover:text-[#151514] dark:hover:text-[#f4f0e8]'
                               }`}
                             >
@@ -347,7 +347,7 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
                       >
                         <div className="p-5 sm:p-7 flex flex-col gap-4">
                           <div className="flex items-center justify-between pb-1">
-                            <span className="font-mono text-xs uppercase tracking-wider text-[#e34f3c] dark:text-[#ff705e] font-bold">
+                            <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)] font-bold">
                               Key Deliverables & Architectural Scope ({job.bullets.length})
                             </span>
                             <span className="font-mono text-xs text-[#6c6b64] dark:text-[#a8a69e]">
@@ -366,11 +366,11 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
                                   key={i}
                                   className={`relative flex items-start gap-4 rounded-xl border p-4 sm:p-5 text-sm sm:text-[15px] leading-relaxed transition-all ${
                                     isBulletMatch
-                                      ? 'border-[#e34f3c] bg-[#e34f3c]/10 dark:bg-[#e34f3c]/15 text-[#151514] dark:text-white'
+                                      ? 'border-[var(--text-muted)] bg-black/[0.04] text-[#151514] dark:text-white'
                                       : 'border-black/10 dark:border-white/10 bg-white dark:bg-[#181816] text-[#2c2b28] dark:text-[#f4f0e8] hover:border-black/25 dark:hover:border-white/20'
                                   }`}
                                 >
-                                  <div className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#e34f3c]/10 text-[#e34f3c] dark:bg-[#ff705e]/20 dark:text-[#ff705e]">
+                                  <div className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-black/[0.04] text-[var(--text-muted)]/20">
                                     <CheckCircle2 className="h-3.5 w-3.5" />
                                   </div>
 

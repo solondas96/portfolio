@@ -59,10 +59,10 @@ export default function CaseStudies() {
                   <div className="flex flex-col gap-6">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <div className="flex h-8 w-8 items-center justify-center border border-black/20 dark:border-white/20 text-[#e34f3c]">
+                        <div className="flex h-8 w-8 items-center justify-center border border-black/20 dark:border-white/20 text-[var(--text-muted)]">
                           <Icon className="h-4 w-4" />
                         </div>
-                        <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#e34f3c]">
+                        <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                           {study.organization}
                         </span>
                       </div>
@@ -72,7 +72,7 @@ export default function CaseStudies() {
                     </div>
 
                     <div>
-                      <h3 className="text-xl font-medium leading-snug text-[#151514] dark:text-[#f4f0e8] group-hover:text-[#e34f3c] transition-colors">
+                      <h3 className="text-xl font-medium leading-snug text-[#151514] dark:text-[#f4f0e8] group-hover:text-[var(--accent)] transition-colors">
                         {study.title}
                       </h3>
                       <p className="mt-3 text-sm leading-relaxed text-[#4d4c47] dark:text-[#b5b2a8]">
@@ -87,7 +87,7 @@ export default function CaseStudies() {
                           <span className="text-[10px] font-mono uppercase tracking-wider text-[#6c6b64] dark:text-[#78766e]">
                             {m.label}
                           </span>
-                          <span className="text-base font-bold text-[#e34f3c]">
+                          <span className="text-base font-bold text-[var(--text-primary)]">
                             {m.value}
                           </span>
                         </div>
@@ -109,7 +109,7 @@ export default function CaseStudies() {
                   <div className="pt-6 mt-6 border-t border-black/10 dark:border-white/10">
                     <button
                       onClick={() => setSelectedCaseStudy(study)}
-                      className="inline-flex w-full items-center justify-between bg-[#151514] dark:bg-[#f4f0e8] px-4 py-2.5 text-xs font-semibold text-white dark:text-[#141413] hover:bg-[#e34f3c] dark:hover:bg-[#e34f3c] dark:hover:text-white transition-colors"
+                      className="inline-flex w-full items-center justify-between bg-[#151514] dark:bg-[#f4f0e8] px-4 py-2.5 text-xs font-semibold text-white dark:text-[#141413] hover:bg-[var(--accent)] dark:hover:bg-[var(--accent)] dark:hover:text-white transition-colors"
                     >
                       <span>Explore Architecture</span>
                       <ArrowUpRight className="h-4 w-4" />

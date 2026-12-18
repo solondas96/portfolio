@@ -70,11 +70,11 @@ export default function Hero({
               <motion.div
                 animate={{ y: [0, -2, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                className="inline-flex w-fit items-center gap-2 border border-[#e34f3c]/40 px-3 py-1.5 text-xs font-mono font-medium text-[#a52f21] dark:text-[#ff705e]"
+                className="inline-flex w-fit items-center gap-2 border border-black/20 dark:border-white/20 px-3 py-1.5 text-xs font-mono font-medium text-[var(--text-primary)]"
               >
                 <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#e34f3c] opacity-75"></span>
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#e34f3c]"></span>
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-75"></span>
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent)]"></span>
                 </span>
                 <span>Available for {availability.roles}</span>
               </motion.div>
@@ -82,7 +82,7 @@ export default function Hero({
 
             {localTime && (
               <div className="hidden sm:inline-flex items-center gap-2 border border-black/15 dark:border-white/15 px-3 py-1.5 text-xs font-mono text-[#6c6b64] dark:text-[#78766e]">
-                <Clock className="h-3 w-3 text-[#e34f3c]" />
+                <Clock className="h-3 w-3 text-[var(--text-muted)]" />
                 <span>Bengaluru · {localTime} IST [UTC+5:30]</span>
               </div>
             )}
@@ -90,7 +90,7 @@ export default function Hero({
 
           <h1 className="portfolio-hero-title font-[family-name:var(--font-display)] text-[#151514] dark:text-[#f4f0e8]">
             <span className="block">{data.name}</span>
-            <span className="block text-[#e34f3c]">
+            <span className="block text-[var(--accent)]">
               {data.title.includes(' | ') ? data.title.split(' | ')[0] : data.title}
             </span>
             <span className="mt-4 block max-w-3xl text-lg font-medium leading-snug tracking-normal text-[#4d4c47] dark:text-[#b5b2a8] sm:text-xl lg:text-2xl">
@@ -115,7 +115,7 @@ export default function Hero({
           {/* Primary View Experience */}
           <motion.a
             href="#experience"
-            className="group inline-flex items-center justify-center gap-2 bg-[#151514] dark:bg-[#f4f0e8] px-5 py-3 text-sm font-semibold text-white dark:text-[#141413] transition-colors hover:bg-[#e34f3c] dark:hover:bg-[#e34f3c] dark:hover:text-white"
+            className="group inline-flex items-center justify-center gap-2 bg-[#151514] dark:bg-[#f4f0e8] px-5 py-3 text-sm font-semibold text-white dark:text-[#141413] transition-colors hover:bg-[var(--accent)] dark:hover:bg-[var(--accent)] dark:hover:text-white"
           >
             <span>View Experience</span>
             <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-1" />
@@ -125,7 +125,7 @@ export default function Hero({
           {onOpenResume && (
             <motion.button
               onClick={onOpenResume}
-              className="group inline-flex items-center justify-center gap-2 bg-[#e34f3c] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#151514] dark:hover:bg-white dark:hover:text-[#141413]"
+              className="group inline-flex items-center justify-center gap-2 bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#151514] dark:hover:bg-white dark:hover:text-[#141413]"
             >
               <FileText className="h-4 w-4" />
               <span>Resume / CV</span>
@@ -138,7 +138,7 @@ export default function Hero({
             onClick={() => trackEvent('email_click')}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center justify-center gap-2 border border-black/30 dark:border-white/30 px-5 py-3 text-sm font-semibold text-[#151514] dark:text-[#f4f0e8] transition-colors hover:border-[#e34f3c] hover:text-[#e34f3c]"
+            className="group inline-flex items-center justify-center gap-2 border border-black/30 dark:border-white/30 px-5 py-3 text-sm font-semibold text-[#151514] dark:text-[#f4f0e8] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
           >
             <span>Email</span>
             <Mail className="h-4 w-4 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
@@ -151,7 +151,7 @@ export default function Hero({
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center gap-2 border border-black/30 dark:border-white/30 px-5 py-3 text-sm font-semibold text-[#151514] dark:text-[#f4f0e8] transition-colors hover:border-[#e34f3c] hover:text-[#e34f3c]"
+              className="group inline-flex items-center justify-center gap-2 border border-black/30 dark:border-white/30 px-5 py-3 text-sm font-semibold text-[#151514] dark:text-[#f4f0e8] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <span>{link.name}</span>
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />

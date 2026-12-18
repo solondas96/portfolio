@@ -26,7 +26,7 @@ export default function Photography() {
                 href={account.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[#151514] dark:text-[#f4f0e8] hover:text-[#e34f3c] transition-colors"
+                className="inline-flex items-center gap-1.5 text-[#151514] dark:text-[#f4f0e8] hover:text-[var(--accent)] transition-colors"
               >
                 <Instagram className="h-3.5 w-3.5" />
                 <span>{account.label}</span>
@@ -62,7 +62,7 @@ export default function Photography() {
               key={photo.src}
               type="button"
               onClick={() => setOpenIndex(index)}
-              className="group mb-4 block w-full break-inside-avoid overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e34f3c]"
+              className="group mb-4 block w-full break-inside-avoid overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--text-muted)]"
               aria-label={`Enlarge: ${photo.alt}`}
             >
               <img
@@ -83,7 +83,7 @@ export default function Photography() {
               href={account.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[#151514] dark:text-[#f4f0e8] hover:text-[#e34f3c] transition-colors"
+              className="inline-flex items-center gap-1.5 text-[#151514] dark:text-[#f4f0e8] hover:text-[var(--accent)] transition-colors"
             >
               <Instagram className="h-3.5 w-3.5" />
               <span>{account.handle}</span>

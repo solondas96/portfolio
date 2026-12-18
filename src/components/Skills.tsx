@@ -124,16 +124,16 @@ export default function Skills({ data, selectedSkill, onSelectSkill }: SkillsPro
               animate={{ opacity: 1, height: 'auto', y: 0 }}
               exit={{ opacity: 0, height: 0, y: -10 }}
               transition={{ duration: 0.3 }}
-              className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#e34f3c]/40 bg-[#e34f3c]/10 dark:bg-[#e34f3c]/15 p-4 shadow-sm"
+              className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-black/20 dark:border-white/20 bg-black/[0.04] p-4 shadow-sm"
             >
               <div className="flex items-center gap-3">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#e34f3c] text-white">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--text-muted)] text-white">
                   <Sparkles className="h-4 w-4" />
                 </div>
                 <div>
                   <p className="font-mono text-xs font-semibold text-[#151514] dark:text-white">
                     Cross-filtering portfolio by:{' '}
-                    <span className="text-[#e34f3c] dark:text-[#ff705e] underline decoration-[#e34f3c]">
+                    <span className="text-[var(--text-primary)] underline decoration-black/30">
                       "{selectedSkill}"
                     </span>
                   </p>
@@ -146,7 +146,7 @@ export default function Skills({ data, selectedSkill, onSelectSkill }: SkillsPro
               <div className="flex items-center gap-3">
                 <a
                   href="#experience"
-                  className="inline-flex items-center gap-1 rounded-md border border-black/20 dark:border-white/20 bg-white dark:bg-[#1a1a18] px-3 py-1.5 font-mono text-xs font-semibold text-[#151514] dark:text-white hover:border-[#e34f3c] hover:text-[#e34f3c] transition-colors shadow-2xs"
+                  className="inline-flex items-center gap-1 rounded-md border border-black/20 dark:border-white/20 bg-white dark:bg-[#1a1a18] px-3 py-1.5 font-mono text-xs font-semibold text-[#151514] dark:text-white hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors shadow-2xs"
                 >
                   <span>Jump to Experience</span>
                   <ArrowDown className="h-3 w-3" />
@@ -154,7 +154,7 @@ export default function Skills({ data, selectedSkill, onSelectSkill }: SkillsPro
 
                 <button
                   onClick={() => onSelectSkill(null)}
-                  className="inline-flex items-center gap-1 rounded-md bg-[#e34f3c] px-3 py-1.5 font-mono text-xs font-semibold text-white hover:bg-[#c93c2a] transition-colors shadow-2xs"
+                  className="inline-flex items-center gap-1 rounded-md bg-[var(--text-muted)] px-3 py-1.5 font-mono text-xs font-semibold text-white hover:bg-[#c93c2a] transition-colors shadow-2xs"
                 >
                   <X className="h-3.5 w-3.5" />
                   <span>Clear Filter</span>
@@ -193,7 +193,7 @@ export default function Skills({ data, selectedSkill, onSelectSkill }: SkillsPro
                       : 'border border-black/15 dark:border-white/15 text-[#6c6b64] dark:text-[#a8a69e] hover:border-black/40 dark:hover:border-white/40 hover:text-[#151514] dark:hover:text-[#f4f0e8]'
                   }`}
                 >
-                  <Icon className="h-3 w-3 text-[#e34f3c] dark:text-[#ff705e]" />
+                  <Icon className="h-3 w-3 text-[var(--text-muted)]" />
                   <span className="truncate max-w-[140px] sm:max-w-none">{group.group.split('&')[0].trim()}</span>
                   <span className="opacity-60 text-[10px]">({group.items.length})</span>
                 </button>
@@ -209,7 +209,7 @@ export default function Skills({ data, selectedSkill, onSelectSkill }: SkillsPro
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search capability (e.g. Spark, Foundry)..."
-              className="w-full rounded-lg border border-black/20 dark:border-white/20 bg-transparent py-1.5 pl-8 pr-7 text-xs font-mono text-[#151514] dark:text-[#f4f0e8] placeholder-[#8a877d] focus:border-[#e34f3c] dark:focus:border-[#ff705e] focus:outline-none transition-colors"
+              className="w-full rounded-lg border border-black/20 dark:border-white/20 bg-transparent py-1.5 pl-8 pr-7 text-xs font-mono text-[#151514] dark:text-[#f4f0e8] placeholder-[#8a877d] focus:border-[var(--accent)] dark:focus:border-[#ff705e] focus:outline-none transition-colors"
             />
             {searchQuery && (
               <button
@@ -242,11 +242,11 @@ export default function Skills({ data, selectedSkill, onSelectSkill }: SkillsPro
                   {/* Card Header */}
                   <div className="flex items-start justify-between gap-3 mb-4">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-black/15 dark:border-white/15 bg-black/[0.03] dark:bg-white/[0.05] text-[#e34f3c] dark:text-[#ff705e]">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-black/15 dark:border-white/15 bg-black/[0.03] dark:bg-white/[0.05] text-[var(--text-muted)]">
                         <GroupIcon className="h-5 w-5" />
                       </div>
                       <div className="flex flex-col">
-                        <span className="font-mono text-[11px] font-semibold text-[#e34f3c] dark:text-[#ff705e] uppercase tracking-wider">
+                        <span className="font-mono text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">
                           0{globalIndex + 1} / DOMAIN
                         </span>
                         <h3 className="text-lg font-bold text-[#151514] dark:text-[#f4f0e8] leading-tight">
@@ -286,7 +286,7 @@ export default function Skills({ data, selectedSkill, onSelectSkill }: SkillsPro
                           }}
                           className={`cursor-pointer rounded-lg border px-3 py-1.5 font-mono text-xs transition-all duration-200 select-none ${
                             isSelected
-                              ? 'border-[#e34f3c] bg-[#e34f3c] text-white font-semibold shadow-sm scale-105'
+                              ? 'border-[var(--text-muted)] bg-[var(--text-muted)] text-white font-semibold shadow-sm scale-105'
                               : 'border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] text-[#2c2b28] dark:text-[#d4d1c8] hover:border-black/30 dark:hover:border-white/25 hover:text-[#151514] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06]'
                           }`}
                           title={`Click to cross-filter portfolio by "${item}"`}
@@ -301,7 +301,7 @@ export default function Skills({ data, selectedSkill, onSelectSkill }: SkillsPro
 
                 <div className="mt-6 pt-4 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[11px] font-mono text-[#6c6b64] dark:text-[#a8a69e]">
                   <span>Click to filter portfolio</span>
-                  <span className="text-[#e34f3c] dark:text-[#ff705e]">Active in projects & roles</span>
+                  <span className="text-[var(--text-muted)]">Active in projects & roles</span>
                 </div>
               </motion.div>
             );
@@ -311,7 +311,7 @@ export default function Skills({ data, selectedSkill, onSelectSkill }: SkillsPro
         {/* Empty state for search */}
         {filteredData.length === 0 && (
           <div className="flex flex-col items-center justify-center gap-3 py-16 text-center border rounded-2xl border-black/15 dark:border-white/15">
-            <Search className="h-8 w-8 text-[#e34f3c]" />
+            <Search className="h-8 w-8 text-[var(--text-muted)]" />
             <p className="text-base text-[#151514] dark:text-[#f4f0e8] font-medium">
               No capabilities found matching "{searchQuery}"
             </p>
@@ -320,7 +320,7 @@ export default function Skills({ data, selectedSkill, onSelectSkill }: SkillsPro
                 setSearchQuery('');
                 setSelectedGroup('All');
               }}
-              className="font-mono text-xs text-[#e34f3c] underline"
+              className="font-mono text-xs text-[var(--text-muted)] underline"
             >
               Reset search & show all domains
             </button>

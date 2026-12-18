@@ -69,7 +69,7 @@ export default function Projects() {
   const getCategoryIcon = (category: string) => {
     switch (category) {
       case 'Interactive & Games':
-        return <Gamepad2 className="h-4 w-4 text-[#e34f3c]" />;
+        return <Gamepad2 className="h-4 w-4 text-[var(--text-muted)]" />;
       case 'Applied AI & Research':
         return <BookOpen className="h-4 w-4 text-[#cd9f28]" />;
       default:
@@ -118,7 +118,7 @@ export default function Projects() {
                   onClick={() => setViewMode('terminal')}
                   className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-medium rounded transition-all ${
                     viewMode === 'terminal'
-                      ? 'bg-[#151514] text-[#e34f3c] dark:bg-[#0c0c0b] dark:text-[#ff705e] shadow-sm'
+                      ? 'bg-[#151514] text-[var(--text-muted)] dark:bg-[#0c0c0b] shadow-sm'
                       : 'text-[#6c6b64] dark:text-[#a8a69e] hover:text-[#151514] dark:hover:text-[#f4f0e8]'
                   }`}
                 >
@@ -190,7 +190,7 @@ export default function Projects() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Filter by tech or keyword..."
-                  className="w-full rounded border border-black/20 dark:border-white/20 bg-transparent py-1.5 pl-8 pr-7 text-xs font-mono text-[#151514] dark:text-[#f4f0e8] placeholder-[#8a877d] focus:border-[#e34f3c] focus:outline-none"
+                  className="w-full rounded border border-black/20 dark:border-white/20 bg-transparent py-1.5 pl-8 pr-7 text-xs font-mono text-[#151514] dark:text-[#f4f0e8] placeholder-[#8a877d] focus:border-[var(--accent)] focus:outline-none"
                 />
                 {searchQuery && (
                   <button
@@ -211,7 +211,7 @@ export default function Projects() {
               </span>
               <button
                 onClick={() => setViewMode('terminal')}
-                className="inline-flex items-center gap-1 text-[#e34f3c] hover:underline"
+                className="inline-flex items-center gap-1 text-[var(--text-muted)] hover:underline"
               >
                 <TerminalIcon className="h-3 w-3" /> Prefer command line? Open CLI
               </button>
@@ -232,9 +232,9 @@ export default function Projects() {
                     {/* Top Row: Category Tag & Language Badge */}
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[#e34f3c] font-semibold">
+                        <span className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[var(--text-muted)] font-semibold">
                           {project.isPlayable && (
-                            <span className="inline-flex h-2 w-2 rounded-full bg-[#e34f3c] animate-pulse" />
+                            <span className="inline-flex h-2 w-2 rounded-full bg-[var(--text-muted)] animate-pulse" />
                           )}
                           {project.category}
                         </span>
@@ -253,7 +253,7 @@ export default function Projects() {
 
                     {/* Title & Tagline */}
                     <div>
-                      <h3 className="text-xl font-medium leading-tight text-[#151514] dark:text-[#f4f0e8] group-hover:text-[#e34f3c] transition-colors">
+                      <h3 className="text-xl font-medium leading-tight text-[#151514] dark:text-[#f4f0e8] group-hover:text-[var(--accent)] transition-colors">
                         {project.title}
                       </h3>
                       <p className="mt-1 text-sm font-mono text-[#6c6b64] dark:text-[#a8a69e]">
@@ -274,7 +274,7 @@ export default function Projects() {
                             key={i}
                             className="flex items-start gap-2.5 text-xs sm:text-sm text-[#4d4c47] dark:text-[#b5b2a8] leading-relaxed"
                           >
-                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#e34f3c]" />
+                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[var(--text-muted)]" />
                             <span>{bullet}</span>
                           </li>
                         ))}
@@ -303,7 +303,7 @@ export default function Projects() {
                       {project.isPlayable ? (
                         <button
                           onClick={() => setSandboxProject(project)}
-                          className="inline-flex items-center gap-2 rounded bg-[#e34f3c] px-3.5 py-1.5 font-mono text-xs font-semibold text-white shadow-sm hover:bg-[#c93c2a] transition-all transform active:scale-95"
+                          className="inline-flex items-center gap-2 rounded border border-black/30 dark:border-white/30 px-3.5 py-1.5 font-mono text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all transform active:scale-95"
                         >
                           <Play className="h-3.5 w-3.5 fill-white" />
                           Launch Live Sandbox
@@ -313,7 +313,7 @@ export default function Projects() {
                           href={project.liveUrl || project.drivePreviewUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#151514] dark:text-[#f4f0e8] hover:text-[#e34f3c] transition-colors"
+                          className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#151514] dark:text-[#f4f0e8] hover:text-[var(--accent)] transition-colors"
                         >
                           View Document / Deck
                           <ExternalLink className="h-3.5 w-3.5" />
@@ -326,7 +326,7 @@ export default function Projects() {
                       {project.repoUrl && (
                         <button
                           onClick={() => handleCopyClone(project)}
-                          className="inline-flex items-center gap-1.5 font-mono text-xs text-[#6c6b64] dark:text-[#a8a69e] hover:text-[#e34f3c] transition-colors"
+                          className="inline-flex items-center gap-1.5 font-mono text-xs text-[#6c6b64] dark:text-[#a8a69e] hover:text-[var(--accent)] transition-colors"
                           title={`Copy 'git clone ${project.repoUrl}.git'`}
                         >
                           {copiedId === project.id ? (
@@ -348,7 +348,7 @@ export default function Projects() {
                           href={project.repoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-mono text-xs text-[#151514] dark:text-[#f4f0e8] hover:text-[#e34f3c] transition-colors"
+                          className="inline-flex items-center gap-1 font-mono text-xs text-[#151514] dark:text-[#f4f0e8] hover:text-[var(--accent)] transition-colors"
                         >
                           <Code2 className="h-3.5 w-3.5" />
                           <span>Code</span>
@@ -360,7 +360,7 @@ export default function Projects() {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-mono text-xs text-[#151514] dark:text-[#f4f0e8] hover:text-[#e34f3c] transition-colors"
+                          className="inline-flex items-center gap-1 font-mono text-xs text-[#151514] dark:text-[#f4f0e8] hover:text-[var(--accent)] transition-colors"
                         >
                           <span>Live</span>
                           <ExternalLink className="h-3.5 w-3.5" />
@@ -374,7 +374,7 @@ export default function Projects() {
 
             {filteredProjects.length === 0 && (
               <div className="flex flex-col items-center justify-center gap-3 py-16 text-center border-b border-black/20 dark:border-white/20">
-                <Sparkles className="h-8 w-8 text-[#e34f3c]" />
+                <Sparkles className="h-8 w-8 text-[var(--text-muted)]" />
                 <p className="text-base text-[#151514] dark:text-[#f4f0e8] font-medium">
                   No projects found matching "{searchQuery}"
                 </p>
@@ -383,7 +383,7 @@ export default function Projects() {
                     setSearchQuery('');
                     setSelectedCategory('All');
                   }}
-                  className="font-mono text-xs text-[#e34f3c] underline"
+                  className="font-mono text-xs text-[var(--text-muted)] underline"
                 >
                   Reset all filters
                 </button>

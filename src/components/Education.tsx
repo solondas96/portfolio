@@ -46,7 +46,7 @@ export default function Education({
                   <h3 className="text-xl font-medium text-[#151514]">
                     {edu.degree}
                   </h3>
-                  <p className="text-base font-medium text-[#e34f3c]">
+                  <p className="text-base font-medium text-[var(--text-muted)]">
                     {edu.institution}
                   </p>
                 </div>
@@ -61,7 +61,7 @@ export default function Education({
             <ul className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
               {certifications.map((cert) => (
                 <li key={cert} className="flex items-center gap-3 border-b border-black/10 dark:border-white/10 py-3">
-                  <span className="h-2 w-2 shrink-0 bg-[#e34f3c]" />
+                  <span className="h-2 w-2 shrink-0 bg-[var(--text-muted)]" />
                   <span className="text-base font-medium text-[#151514] dark:text-[#f4f0e8]">{cert}</span>
                 </li>
               ))}

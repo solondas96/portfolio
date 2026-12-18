@@ -44,7 +44,7 @@ export default function ClosingCTA({ email, links, availability, calendly }: Clo
             onClick={() => trackEvent('email_click')}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 bg-[#151514] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#e34f3c]"
+            className="group inline-flex items-center gap-2 bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#151514]"
           >
             <Mail className="h-4 w-4" />
             Email Me
@@ -55,7 +55,7 @@ export default function ClosingCTA({ email, links, availability, calendly }: Clo
               href={linkedIn.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 bg-[#e34f3c] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#151514]"
+              className="group inline-flex items-center gap-2 border border-black/30 dark:border-white/30 px-5 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               LinkedIn
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -67,7 +67,7 @@ export default function ClosingCTA({ email, links, availability, calendly }: Clo
               href={calendly}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 border border-black/30 px-5 py-3 text-sm font-semibold text-[#151514] transition-colors hover:border-[#e34f3c] hover:text-[#e34f3c]"
+              className="group inline-flex items-center gap-2 border border-black/30 px-5 py-3 text-sm font-semibold text-[#151514] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <Calendar className="h-4 w-4" />
               Book a call
@@ -80,7 +80,7 @@ export default function ClosingCTA({ email, links, availability, calendly }: Clo
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 border border-black/30 px-5 py-3 text-sm font-semibold text-[#151514] transition-colors hover:border-[#e34f3c] hover:text-[#e34f3c]"
+              className="group inline-flex items-center gap-2 border border-black/30 px-5 py-3 text-sm font-semibold text-[#151514] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               {link.name}
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
