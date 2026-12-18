@@ -19,6 +19,7 @@ import ClosingCTA from './components/ClosingCTA';
 import ResumeModal from './components/ResumeModal';
 import CommandPalette from './components/CommandPalette';
 import resumeData from './data/resume.json';
+import { PROJECTS_DATA } from './data/projects';
 import { ThemeProvider } from './context/ThemeContext';
 
 function PortfolioContent() {
@@ -47,7 +48,7 @@ function PortfolioContent() {
     { id: 'case-studies', label: 'Case Studies', show: true },
     { id: 'leadership', label: 'Leadership', show: !!(resumeData as any).leadership?.length },
     { id: 'achievements', label: 'Impact', show: !!resumeData.achievements?.length },
-    { id: 'projects', label: 'Projects', show: !!((resumeData as any).projects?.length || (resumeData as any)['Projects & Research']?.length) },
+    { id: 'projects', label: 'Projects', show: PROJECTS_DATA.length > 0 },
     { id: 'skills', label: 'Capabilities', show: !!resumeData.skills?.length },
     { id: 'writing', label: 'Writing', show: true },
     { id: 'photography', label: 'Photography', show: true },
@@ -130,9 +131,9 @@ function PortfolioContent() {
           </div>
         )}
 
-        {!!((resumeData as any).projects?.length || (resumeData as any)['Projects & Research']?.length) && (
+        {PROJECTS_DATA.length > 0 && (
           <div id="projects">
-            <Projects data={(resumeData as any)['Projects & Research'] || (resumeData as any).projects} />
+            <Projects />
           </div>
         )}
 

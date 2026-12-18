@@ -27,7 +27,7 @@ const CATEGORIES = [
   'Systems & Tools',
 ] as const;
 
-export default function Projects({ data }: { data?: any[] }) {
+export default function Projects() {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [viewMode, setViewMode] = useState<'grid' | 'terminal'>('grid');
