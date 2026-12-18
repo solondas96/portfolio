@@ -83,19 +83,12 @@ export default function CaseStudies() {
                       ))}
                     </div>
 
-                    <div className="flex flex-wrap gap-1.5">
-                      {study.techStack.slice(0, 4).map((tech, ti) => (
-                        <span
-                          key={ti}
-                          className="border border-black/15 dark:border-white/15 px-2 py-0.5 text-[11px] font-mono text-[#4d4c47] dark:text-[#a8a69d]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+                    <p className="m-0 font-mono text-[11px] leading-relaxed text-[#4d4c47] dark:text-[#a8a69d]">
+                      {study.techStack.slice(0, 4).join(' · ')}
+                    </p>
                   </div>
 
-                  <div className="pt-6 mt-6 border-t border-black/10 dark:border-white/10">
+                  <div className="pt-6 mt-6">
                     <button
                       onClick={() => setSelectedCaseStudy(study)}
                       className="inline-flex w-full items-center justify-between bg-[#151514] dark:bg-[#f4f0e8] px-4 py-2.5 text-xs font-semibold text-white dark:text-[#141413] hover:bg-[var(--accent)] dark:hover:bg-[var(--accent)] dark:hover:text-white transition-colors"

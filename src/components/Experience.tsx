@@ -216,7 +216,7 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
                 <div
                   className={`group relative flex-1 rounded-2xl border transition-all duration-300 overflow-hidden w-full ${
                     isExpanded
-                      ? 'border-black/25 dark:border-white/20 bg-white dark:bg-[#161615] shadow-lg dark:shadow-[0_12px_36px_rgba(0,0,0,0.6)]'
+                      ? 'border-black/30 dark:border-white/25 bg-white dark:bg-[#161615]'
                       : 'border-black/15 dark:border-white/12 bg-white/70 dark:bg-[#141413] hover:border-black/30 dark:hover:border-white/25 hover:bg-white dark:hover:bg-[#181816]'
                   } ${hasSkillMatch ? 'ring-2 ring-[var(--text-muted)]' : ''}`}
                 >
@@ -327,7 +327,7 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                        className="overflow-hidden border-t border-black/10 dark:border-white/10 bg-[#faf8f5] dark:bg-[#111110]"
+                        className="overflow-hidden border-t border-black/10 dark:border-white/10"
                       >
                         <div className="p-5 sm:p-7 flex flex-col gap-4">
                           <div className="flex items-center justify-between pb-1">
@@ -339,32 +339,29 @@ export default function Experience({ data, selectedSkill }: ExperienceProps) {
                             </span>
                           </div>
 
-                          <div className="grid grid-cols-1 gap-3.5">
+                          <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0">
                             {job.bullets.map((bullet: string, i: number) => {
                               const isBulletMatch =
                                 selectedSkill &&
                                 bullet.toLowerCase().includes(selectedSkill.toLowerCase());
 
                               return (
-                                <div
+                                <li
                                   key={i}
-                                  className={`relative flex items-start gap-4 rounded-xl border p-4 sm:p-5 text-sm sm:text-[15px] leading-relaxed transition-all ${
+                                  className={`flex items-start gap-3 text-sm sm:text-[15px] leading-relaxed ${
                                     isBulletMatch
-                                      ? 'border-[var(--text-muted)] bg-black/[0.04] text-[#151514] dark:text-white'
-                                      : 'border-black/10 dark:border-white/10 bg-white dark:bg-[#181816] text-[#2c2b28] dark:text-[#f4f0e8] hover:border-black/25 dark:hover:border-white/20'
+                                      ? 'font-semibold text-[#151514] dark:text-white'
+                                      : 'text-[#2c2b28] dark:text-[#f4f0e8]'
                                   }`}
                                 >
-                                  <div className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-black/[0.04] text-[var(--text-muted)]/20">
-                                    <CheckCircle2 className="h-3.5 w-3.5" />
-                                  </div>
-
-                                  <div className="flex-1">
+                                  <CheckCircle2 className="mt-1 h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
+                                  <div className="min-w-0 flex-1">
                                     {formatBulletWithHighlights(bullet, selectedSkill)}
                                   </div>
-                                </div>
+                                </li>
                               );
                             })}
-                          </div>
+                          </ul>
                         </div>
                       </motion.div>
                     )}
