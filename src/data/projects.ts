@@ -104,7 +104,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     type: 'applied-ai',
     description: 'Production generative AI copilot translating natural language business inquiries into deterministic SQL over petabyte-scale lakehouse data.',
     bullets: [
-      'Semantic schema linking and SQL validation preventing halluncinated column joins.',
+      'Semantic schema linking and SQL validation preventing hallucinated column joins.',
       'Multi-turn conversation state persistence with contextual prompt pruning.',
       'Production deployment serving global revenue management and sales executive teams.',
     ],

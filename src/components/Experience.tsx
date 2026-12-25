@@ -46,27 +46,20 @@ const COMPANY_META: Record<string, CompanyMetadata> = {
 
 // Highlights key metrics, quantities, and keywords with high-contrast formatting in both modes
 function formatBulletWithHighlights(text: string) {
+  // Exactly one capture group: split() then returns plain text at even indexes and
+  // matches at odd ones. Extra groups would repeat digits in the output.
   const highlightRegex =
-    /(\b\d+(\.\d+)?%|\$\d+(\.\d+)?[KM]?|~\d+M documents|~59TB|AM-UDM|Insights Copilot|NL2SQL|ACDC Spark|5\+ global business verticals|98%|42\.8%|51\.2%)/gi;
+    /(\b\d+(?:\.\d+)?%|\$\d+(?:\.\d+)?[KM]?|~\d+M documents|~59TB|AM-UDM|Insights Copilot|NL2SQL|ACDC Spark|5\+ global business verticals)/gi;
 
-  const parts = text.split(highlightRegex);
-
-  return parts.map((part, i) => {
-    if (!part) return null;
-
-    if (highlightRegex.test(part)) {
-      return (
-        <span
-          key={i}
-          className="font-semibold text-[#151514] dark:text-[#f4f0e8]"
-        >
-          {part}
-        </span>
-      );
-    }
-
-    return <span key={i}>{part}</span>;
-  });
+  return text.split(highlightRegex).map((part, i) =>
+    i % 2 === 1 ? (
+      <span key={i} className="font-semibold text-[#151514] dark:text-[#f4f0e8]">
+        {part}
+      </span>
+    ) : (
+      <span key={i}>{part}</span>
+    )
+  );
 }
 
 export default function Experience({ data }: ExperienceProps) {
@@ -216,7 +209,11 @@ export default function Experience({ data }: ExperienceProps) {
                         </h3>
                       </div>
 
-                      <div
+                      {/* No onClick: the click bubbles to the header, which toggles the card */}
+                      <button
+                        type="button"
+                        aria-expanded={isExpanded}
+                        aria-label={`${job.role} at ${job.company}: details`}
                         className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-all duration-300 ${
                           isExpanded
                             ? 'border-[#151514] bg-[#151514] text-white dark:border-white dark:bg-white dark:text-[#151514] rotate-180 shadow-md'
@@ -225,7 +222,7 @@ export default function Experience({ data }: ExperienceProps) {
                         title={isExpanded ? 'Collapse' : 'Expand'}
                       >
                         <ChevronDown className="h-4 w-4" />
-                      </div>
+                      </button>
                     </div>
 
                     {/* Tech stack as one mono line */}

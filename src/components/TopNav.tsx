@@ -107,10 +107,8 @@ export default function TopNav({
 
             {/* Email */}
             <a
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=solondas96@gmail.com"
-            onClick={() => trackEvent('email_click')}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`mailto:${email}`}
+              onClick={() => trackEvent('email_click')}
               className="hidden bg-[#151514] dark:bg-[#f4f0e8] px-4 py-2 text-xs font-semibold text-white dark:text-[#141413] transition-colors hover:bg-[var(--accent)] dark:hover:bg-[var(--accent)] dark:hover:text-white sm:inline-flex"
             >
               Email me
@@ -220,9 +218,7 @@ export default function TopNav({
 
               {/* Email Button */}
               <a
-                href="https://mail.google.com/mail/?view=cm&fs=1&to=solondas96@gmail.com"
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`mailto:${email}`}
                 onClick={() => {
                   trackEvent('email_click');
                   setDrawerOpen(false);

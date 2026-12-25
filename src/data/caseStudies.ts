@@ -20,7 +20,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: 'palantir-vlm',
     tag: 'Multimodal AI Platform',
     title: 'AM-UDM: Enterprise Multimodal Intelligence with Palantir Foundry',
-    subtitle: 'Consolidating 90M+ documents into an governed, multimodal retrieval and GenAI foundation.',
+    subtitle: 'Consolidating 90M+ documents into a governed, multimodal retrieval and GenAI foundation.',
     organization: 'Swiss Re',
     timeline: '2025 - Present',
     metrics: [

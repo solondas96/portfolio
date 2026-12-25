@@ -190,7 +190,7 @@ html.dark aside {
   border-color: var(--border) !important;
 }
 
-html.dark [class*="bg-[#151514]"]:not([class*="group-hover"]) {
+html.dark [class*="bg-[#151514]"]:not([class*="group-hover"]):not(.btn-accent) {
   background-color: var(--btn-primary-bg) !important;
   color: var(--btn-primary-text) !important;
 }
@@ -199,6 +199,16 @@ html.dark [class*="bg-[#151514]"]:hover,
 html.dark [class*="hover:bg-[#151514]"]:hover {
   background-color: #e34f3c !important;
   color: #ffffff !important;
+}
+
+/* Primary (accent) buttons keep the accent in dark mode, with dark text for contrast. */
+html.dark .btn-accent {
+  color: #151514 !important;
+}
+
+html.dark .btn-accent.btn-accent:hover {
+  background-color: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
 }
 
 html.dark [class*="bg-[#e9e4da]"] {
