@@ -309,6 +309,7 @@ export default function Projects() {
                           onClick={() => handleCopyClone(project)}
                           className="inline-flex items-center gap-1.5 font-mono text-xs text-[#6c6b64] dark:text-[#a8a69e] hover:text-[var(--accent)] transition-colors"
                           title={`Copy 'git clone ${project.repoUrl}.git'`}
+                          aria-label={`Copy git clone command for ${project.title}`}
                         >
                           {copiedId === project.id ? (
                             <>

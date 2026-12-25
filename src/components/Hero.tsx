@@ -98,7 +98,7 @@ export default function Hero({
             {onOpenResume && (
               <button
                 onClick={onOpenResume}
-                className="group inline-flex items-center justify-center gap-2 bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[#151514] transition-colors hover:bg-[#151514] hover:text-white dark:hover:bg-white dark:hover:text-[#141413]"
+                className="group inline-flex items-center justify-center gap-2 btn-accent bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[#151514] transition-colors hover:bg-[#151514] hover:text-white dark:hover:bg-white dark:hover:text-[#141413]"
               >
                 <FileText className="h-4 w-4" aria-hidden="true" />
                 <span>Resume / CV</span>
@@ -106,10 +106,8 @@ export default function Hero({
             )}
 
             <a
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=solondas96@gmail.com"
+              href={`mailto:${data.email}`}
               onClick={() => trackEvent('email_click')}
-              target="_blank"
-              rel="noopener noreferrer"
               className="group inline-flex items-center justify-center gap-2 border border-black/30 dark:border-white/30 px-5 py-3 text-sm font-semibold text-[#151514] dark:text-[#f4f0e8] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />

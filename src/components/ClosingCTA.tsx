@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowUpRight, Mail, Calendar, Clock } from 'lucide-react';
+import { ArrowUpRight, Mail, Calendar, Check, Clock, Copy } from 'lucide-react';
 import { trackEvent } from '../lib/analytics';
 
 interface ClosingCTAProps {
@@ -34,6 +34,18 @@ export default function ClosingCTA({ email, links, availability, calendly }: Clo
   const linkedIn = links.find((l) => l.name.toLowerCase() === 'linkedin');
   const otherLinks = links.filter((l) => l !== linkedIn);
   const istTime = useIstClock();
+  const [copied, setCopied] = useState(false);
+
+  // Fallback for visitors with no mail app set up, where mailto: does nothing.
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard blocked: the address is still visible to select by hand.
+    }
+  };
 
   return (
     <section className="portfolio-section px-5 sm:px-8 lg:px-12">
@@ -72,11 +84,9 @@ export default function ClosingCTA({ email, links, availability, calendly }: Clo
         <div className="mt-2 flex flex-wrap items-center gap-3">
           {/* Primary action */}
           <a
-            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${email}`}
+            href={`mailto:${email}`}
             onClick={() => trackEvent('email_click')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[#151514] transition-colors hover:bg-[#151514] hover:text-white dark:hover:bg-[#f4f0e8] dark:hover:text-[#151514]"
+            className="group inline-flex items-center gap-2 btn-accent bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[#151514] transition-colors hover:bg-[#151514] hover:text-white dark:hover:bg-[#f4f0e8] dark:hover:text-[#151514]"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
             Email Me
@@ -95,6 +105,17 @@ export default function ClosingCTA({ email, links, availability, calendly }: Clo
             </a>
           )}
         </div>
+
+        <button
+          type="button"
+          onClick={copyEmail}
+          aria-label={`Copy email address ${email}`}
+          className="inline-flex min-h-6 w-fit items-center gap-2 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)]"
+        >
+          {copied ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
+          <span className="select-text">{email}</span>
+          <span role="status">{copied ? 'Copied' : ''}</span>
+        </button>
 
         {/* Quiet links */}
         {(calendly || otherLinks.length > 0) && (
