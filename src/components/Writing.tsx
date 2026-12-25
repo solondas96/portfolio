@@ -4,6 +4,9 @@ import { ArrowUpRight, BookOpen, ChevronDown, Sparkles } from 'lucide-react';
 import { ARTICLES, Article } from '../data/articles';
 import SectionHeader from './SectionHeader';
 
+// Articles shown before "View All".
+const INITIAL_COUNT = 3;
+
 const CATEGORIES = [
   'All',
   'Agentic AI & LLMs',
@@ -43,7 +46,7 @@ export default function Writing() {
     });
   }, [selectedCategory]);
 
-  const visibleArticles = showAll ? filteredArticles : filteredArticles.slice(0, 5);
+  const visibleArticles = showAll ? filteredArticles : filteredArticles.slice(0, INITIAL_COUNT);
 
   return (
     <section className="portfolio-section px-5 sm:px-8 lg:px-12">
@@ -140,7 +143,7 @@ export default function Writing() {
         </div>
 
         {/* Show More / Show Less Toggle Button */}
-        {filteredArticles.length > 5 && (
+        {filteredArticles.length > INITIAL_COUNT && (
           <div className="flex justify-center pt-2">
             <button
               onClick={() => setShowAll(!showAll)}

@@ -6,7 +6,7 @@ export default function Leadership({ data }: { data: { area: string; details: st
   if (!data || data.length === 0) return null;
 
   return (
-    <div className="mx-auto w-full max-w-[1440px] px-5 pb-20 sm:px-8 lg:px-12 lg:pb-28">
+    <div className="mx-auto w-full max-w-[1440px] px-5 pb-12 sm:px-8 lg:px-12 lg:pb-16">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}

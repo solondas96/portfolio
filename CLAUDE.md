@@ -30,6 +30,7 @@ src/index.css            # Tailwind import, dark variant, CSS-variable theme, gl
 src/context/ThemeContext.tsx
 src/components/          # one component per section + modals/overlays
 src/hooks/useFocusTrap.ts  # focus trap + focus restore for every dialog
+src/hooks/useCaseStudyRoute.ts  # keeps the open case study in the URL (#case-studies/<id>)
 src/lib/analytics.ts     # optional Plausible/Umami loader and trackEvent()
 src/data/                # all content (see below)
 public/                  # logos/*.svg, favicon.svg, apple-touch-icon.png, og-image.png, robots.txt, sitemap.xml, photos/
@@ -57,6 +58,9 @@ To add a section: create the component, render it in `App.tsx` inside `<div id="
 Gotchas:
 - Projects come only from `projects.ts`. The Projects section shows when `PROJECTS_DATA.length > 0`. `resume.json` has no projects key.
 - A project with `liveUrl` (or `drivePreviewUrl`) opens in an iframe in `ProjectSandboxModal`, so the URL must allow framing. Set `isPlayable: true` to enable `play <id>` in the terminal.
+- Projects render in array order, strongest first. `featured: true` gives a full card (three per row on desktop); the rest are compact rows. `caseStudyId` links a card to its case study.
+- Case studies are shareable at `#case-studies/<id>`, so don't rename an `id` once it has been shared. Each one needs a `diagram` (lanes of stages), drawn by `ArchitectureDiagram.tsx`. Only put facts from the case study in it.
+- Email links are `mailto:`. Contact also has a copy-address button for visitors with no mail app.
 - When adding a project, keep `id` short and lowercase. The terminal matches and Tab-completes on it.
 - `resume.json` is typed loosely (`as any` in places). Keep its existing key names.
 - `availability.open: false` hides the Hero badge and the CTA roles line.
