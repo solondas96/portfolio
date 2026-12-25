@@ -1,7 +1,8 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight, Cpu, Sparkles, TrendingDown } from 'lucide-react';
-import { CASE_STUDIES, CaseStudy } from '../data/caseStudies';
+import { CASE_STUDIES } from '../data/caseStudies';
+import { useCaseStudyRoute } from '../hooks/useCaseStudyRoute';
 import SectionHeader from './SectionHeader';
 
 // Code-split: fetched the first time a case study is opened.
@@ -14,7 +15,7 @@ const getTagIcon = (tag: string) => {
 };
 
 export default function CaseStudies() {
-  const [selectedCaseStudy, setSelectedCaseStudy] = useState<CaseStudy | null>(null);
+  const { study: selectedCaseStudy, open, close } = useCaseStudyRoute();
   // Mount the modal on first open, then keep it mounted so its exit animation plays.
   const [modalMounted, setModalMounted] = useState(false);
   useEffect(() => {
@@ -70,7 +71,7 @@ export default function CaseStudies() {
                     </div>
 
                     {/* Metric Highlights */}
-                    <div className="grid grid-cols-2 gap-3 border-y border-black/10 dark:border-white/10 py-3 my-2">
+                    <div className="grid grid-cols-2 gap-3 border-y border-black/10 dark:border-white/10 py-3">
                       {study.metrics.slice(0, 2).map((m, mi) => (
                         <div key={mi} className="flex flex-col">
                           <span className="text-[10px] font-mono uppercase tracking-wider text-[#6c6b64] dark:text-[#78766e]">
@@ -88,9 +89,9 @@ export default function CaseStudies() {
                     </p>
                   </div>
 
-                  <div className="pt-6 mt-6">
+                  <div className="pt-6">
                     <button
-                      onClick={() => setSelectedCaseStudy(study)}
+                      onClick={() => open(study)}
                       className="inline-flex w-full items-center justify-between bg-[#151514] dark:bg-[#f4f0e8] px-4 py-2.5 text-xs font-semibold text-white dark:text-[#141413] hover:bg-[var(--accent)] dark:hover:bg-[var(--accent)] dark:hover:text-white transition-colors"
                     >
                       <span>Explore Architecture</span>
@@ -109,7 +110,7 @@ export default function CaseStudies() {
         <Suspense fallback={null}>
           <CaseStudyModal
             caseStudy={selectedCaseStudy}
-            onClose={() => setSelectedCaseStudy(null)}
+            onClose={close}
           />
         </Suspense>
       )}

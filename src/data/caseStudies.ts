@@ -1,3 +1,8 @@
+export interface CaseStudyDiagram {
+  lanes: { label?: string; stages: { label: string; nodes: string[] }[] }[];
+  caption: string;
+}
+
 export interface CaseStudy {
   id: string;
   tag: string;
@@ -11,6 +16,7 @@ export interface CaseStudy {
     title: string;
     steps: { number: string; title: string; description: string }[];
   };
+  diagram: CaseStudyDiagram;
   impact: string[];
   techStack: string[];
 }
@@ -54,6 +60,20 @@ export const CASE_STUDIES: CaseStudy[] = [
           description: 'Empowers analysts with semantic search across the entire 59TB corpus, powering downstream agentic reasoning tools.',
         },
       ],
+    },
+    diagram: {
+      lanes: [
+        {
+          stages: [
+            { label: 'Sources', nodes: ['PDFs and scans', 'Outlook emails', 'Charts and tables'] },
+            { label: 'Ingest', nodes: ['Request-based ingestion'] },
+            { label: 'Extract', nodes: ['Vision-language models', 'OCR'] },
+            { label: 'Enrich', nodes: ['Contextual summaries', 'Vector embeddings'] },
+            { label: 'Use', nodes: ['Semantic search', 'Analyst chat'] },
+          ],
+        },
+      ],
+      caption: 'Every stage runs in Palantir Foundry under one governed access model.',
     },
     impact: [
       'Eliminated redundant team-specific extraction pipelines across CorSo, L&H, and P&C.',
@@ -101,6 +121,20 @@ export const CASE_STUDIES: CaseStudy[] = [
         },
       ],
     },
+    diagram: {
+      lanes: [
+        {
+          stages: [
+            { label: 'Business data', nodes: ['Finance', 'Logistics', 'Procurement', 'Marketing'] },
+            { label: 'Pipelines', nodes: ['PySpark on Azure Databricks'] },
+            { label: 'Quality gate', nodes: ['Schema checks', 'Anomaly detection', 'Semantic validation'] },
+            { label: 'Model', nodes: ['Domain-aware schemas sized for LLM context'] },
+            { label: 'Use', nodes: ['Plain-language question', 'Generated SQL'] },
+          ],
+        },
+      ],
+      caption: 'Data has to pass the quality gate before it reaches the models that NL2SQL reads.',
+    },
     impact: [
       'Delivered 5% sales uplift and $1.7M net revenue gain across Latin American markets.',
       'Empowered non-technical stakeholders to query multi-domain data via verified natural language querying.',
@@ -146,6 +180,29 @@ export const CASE_STUDIES: CaseStudy[] = [
           description: 'Tuned executor core-to-memory ratios and shuffle partitions to match workload shapes without spilling to disk.',
         },
       ],
+    },
+    diagram: {
+      lanes: [
+        {
+          label: 'Before',
+          stages: [
+            { label: 'Load', nodes: ['Full-table overwrites'] },
+            { label: 'Transform', nodes: ['Python UDFs'] },
+            { label: 'Shuffle', nodes: ['Spills to disk'] },
+            { label: 'Monthly cost', nodes: ['$26.9K'] },
+          ],
+        },
+        {
+          label: 'After',
+          stages: [
+            { label: 'Load', nodes: ['Incremental loads', 'Partition pruning'] },
+            { label: 'Transform', nodes: ['Native Spark functions'] },
+            { label: 'Shuffle', nodes: ['Tuned partitions and executors'] },
+            { label: 'Monthly cost', nodes: ['$13.1K'] },
+          ],
+        },
+      ],
+      caption: 'Same workload, before and after profiling the Spark execution plans.',
     },
     impact: [
       'Slashed monthly platform cloud costs by 51.2% ($13.8K/month recurring savings).',

@@ -26,7 +26,7 @@ export default function Skills({ data }: SkillsProps) {
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8">
         <SectionHeader
           variant="minor"
-          kicker="02 / Technical Capabilities"
+          kicker="Technical Capabilities"
           meta={<>{data.length} Architectural Domains · {totalSkillsCount} Capabilities</>}
           title="Capabilities"
           description="The distributed engines, semantic ontologies, and GenAI frameworks I deploy to engineer resilient enterprise platforms."
@@ -52,7 +52,7 @@ export default function Skills({ data }: SkillsProps) {
                   {g.group}
                 </h3>
                 {g.description && (
-                  <p className="text-sm leading-relaxed text-[var(--text-secondary)]">{g.description}</p>
+                  <p className="hidden text-sm leading-relaxed text-[var(--text-secondary)] md:block">{g.description}</p>
                 )}
               </div>
               <p className="m-0 self-start font-mono text-xs leading-loose text-[var(--text-secondary)] sm:text-[13px]">

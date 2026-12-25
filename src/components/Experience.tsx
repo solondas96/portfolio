@@ -62,9 +62,14 @@ function formatBulletWithHighlights(text: string) {
   );
 }
 
+const INITIAL_BULLETS = 4;
+
 export default function Experience({ data }: ExperienceProps) {
   // Track open state for each role by index (default: first role open)
   const [expandedIndices, setExpandedIndices] = useState<number[]>([0]);
+
+  // Roles whose full bullet list is showing (otherwise the first INITIAL_BULLETS).
+  const [fullLists, setFullLists] = useState<number[]>([]);
 
   const toggleIndex = (index: number) => {
     setExpandedIndices((prev) =>
@@ -87,7 +92,7 @@ export default function Experience({ data }: ExperienceProps) {
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8">
         {/* Section Header */}
         <SectionHeader
-          kicker="01 / Career Timeline"
+          kicker="Career Timeline"
           meta="Leadership, Architecture & Delivery"
           title="Work that made complex systems move faster."
           actions={
@@ -251,7 +256,7 @@ export default function Experience({ data }: ExperienceProps) {
                           </div>
 
                           <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0">
-                            {job.bullets.map((bullet: string, i: number) => {
+                            {(fullLists.includes(index) ? job.bullets : job.bullets.slice(0, INITIAL_BULLETS)).map((bullet: string, i: number) => {
                               return (
                                 <li
                                   key={i}
@@ -265,6 +270,22 @@ export default function Experience({ data }: ExperienceProps) {
                               );
                             })}
                           </ul>
+                          {job.bullets.length > INITIAL_BULLETS && (
+                            <button
+                              type="button"
+                              aria-expanded={fullLists.includes(index)}
+                              onClick={() =>
+                                setFullLists((prev) =>
+                                  prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]
+                                )
+                              }
+                              className="min-h-6 w-fit font-mono text-xs font-semibold text-[var(--text-primary)] underline underline-offset-4 hover:text-[var(--accent)]"
+                            >
+                              {fullLists.includes(index)
+                                ? 'Show fewer'
+                                : `Show ${job.bullets.length - INITIAL_BULLETS} more`}
+                            </button>
+                          )}
                         </div>
                       </motion.div>
                     )}
